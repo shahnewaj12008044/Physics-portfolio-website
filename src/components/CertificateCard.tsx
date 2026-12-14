@@ -50,24 +50,18 @@ export default function CertificateCard({
       className="group glass relative overflow-hidden rounded-2xl text-left transition-shadow duration-300 hover:shadow-glow"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-void-900">
-        {certificate.image ? (
-          <Image
-            src={certificate.image}
-            alt={certificate.title}
-            fill
-            sizes="(max-width: 768px) 100vw, 33vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center text-xs text-slate-500">
-            Image coming soon
-          </div>
-        )}
+        <Image
+          src={certificate.image}
+          alt={certificate.title}
+          fill
+          sizes="(max-width: 768px) 100vw, 33vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-void-950/80 via-transparent to-transparent" />
       </div>
 
       <div className="p-4">
-        <h3 className="font-display text-base font-semibold text-white line-clamp-2">
+        <h3 className="font-display text-base font-semibold text-white line-clamp-1">
           {certificate.title}
         </h3>
         <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-400">

@@ -52,19 +52,13 @@ export default function CertificateModal({ certificate, onClose }: Props) {
 
             <div className="relative min-h-0 flex-1 overflow-auto bg-void-900 p-4">
               <div className="relative mx-auto w-full">
-                {certificate.image ? (
-                  <Image
-                    src={certificate.image}
-                    alt={certificate.title}
-                    width={1200}
-                    height={900}
-                    className="mx-auto h-auto w-full rounded-lg object-contain"
-                  />
-                ) : (
-                  <p className="py-16 text-center text-sm text-slate-500">
-                    Image coming soon
-                  </p>
-                )}
+                <Image
+                  src={certificate.image}
+                  alt={certificate.title}
+                  width={1200}
+                  height={900}
+                  className="mx-auto h-auto w-full rounded-lg object-contain"
+                />
               </div>
             </div>
 

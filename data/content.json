@@ -66,7 +66,7 @@
   "certificates": [
     {
       "id": "cert-physics-974",
-      "title": "Bronze Medal, University Physics Competition 2025",
+      "title": "Bronze Medal, University Physics Competition",
       "issuer": "University Physics Competition",
       "date": "2025",
       "description": "Bronze Medal winner, team entry representing the University of Chittagong.",
@@ -76,7 +76,7 @@
     },
     {
       "id": "cert-doc13-2",
-      "title": "Bangladesh Physics Olympiad 2018, Regional Round: 6th Place",
+      "title": "Bangladesh Physics Olympiad 2018: 6th, Regional",
       "issuer": "Bangladesh Physics Olympiad Committee",
       "date": "2018",
       "description": "6th position in the regional round of the 8th Dutch-Bangla Bank–Prothom Alo Bangladesh Physics Olympiad.",
@@ -86,7 +86,7 @@
     },
     {
       "id": "cert-physics-cu",
-      "title": "Complete Research Training: From Zero to Publication",
+      "title": "Research Training: From Zero to Publication",
       "issuer": "Bangladesh Advanced Research Training Center (BARTC)",
       "date": "Aug 2025",
       "description": "Certificate of completion for a research training course, 18–31 August 2025.",
@@ -106,17 +106,17 @@
     },
     {
       "id": "cert-british-council",
-      "title": "English Online Self-Study: Studies, Work and the Big World (Level B2)",
+      "title": "English Online Self-Study, Level B2",
       "issuer": "British Council",
       "date": "2025",
-      "description": "36-hour upper-intermediate (B2) English self-study module.",
+      "description": "36-hour self-study module “Studies, Work and the Big World” at upper-intermediate (B2) level.",
       "category": "academic",
       "image": "/certificates/british-council-english.jpg",
       "order": 2
     },
     {
       "id": "cert-mern",
-      "title": "Next Level Web Development (Full-stack Track)",
+      "title": "Next Level Web Development (Full-stack)",
       "issuer": "Programming Hero",
       "date": "2023",
       "description": "TypeScript, Node, Express, React, Redux, Next.js and MongoDB.",
@@ -126,7 +126,7 @@
     },
     {
       "id": "cert-doc13",
-      "title": "Student Leadership Development Workshops (SLDW)",
+      "title": "Student Leadership Development Workshops",
       "issuer": "U.S. Embassy Dhaka · BCCP",
       "date": "Mar–Jun 2023",
       "description": "Leadership development workshop series, March to June 2023.",

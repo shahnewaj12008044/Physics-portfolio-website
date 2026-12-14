@@ -46,7 +46,7 @@ export interface SocialLink {
   label: string;
   value: string; // display value (email address, username)
   href: string; // clickable target
-  icon: "email" | "github" | "linkedin" | "scholar";
+  icon: "email" | "github" | "linkedin";
 }
 
 export interface Profile {
