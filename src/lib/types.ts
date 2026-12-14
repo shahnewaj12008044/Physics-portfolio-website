@@ -57,6 +57,8 @@ export interface Profile {
   avatar?: string;
   // Public, web-safe CV PDF. The download button is hidden when empty.
   cvUrl?: string;
+  // Several CV formats (e.g. Europass and US academic). Takes precedence over cvUrl.
+  cvLinks?: { label: string; href: string }[];
   // Short facts shown as chips in the hero, e.g. CGPA or test scores.
   highlights?: { label: string; value: string }[];
   socials: SocialLink[];

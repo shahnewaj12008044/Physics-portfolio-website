@@ -25,7 +25,7 @@
         "icon": "linkedin"
       }
     ],
-    "cvUrl": "/cv/Md_Shahnewaj_Al_Hasan_CV.pdf",
+    "cvUrl": "",
     "highlights": [
       {
         "label": "CGPA",
@@ -38,6 +38,16 @@
       {
         "label": "Research Assistant",
         "value": "NDA Lab, CU"
+      }
+    ],
+    "cvLinks": [
+      {
+        "label": "CV (Europass)",
+        "href": "/cv/Md_Shahnewaj_Al_Hasan_CV_Europass.pdf"
+      },
+      {
+        "label": "Academic CV (US)",
+        "href": "/cv/Md_Shahnewaj_Al_Hasan_Academic_CV_US.pdf"
       }
     ]
   },

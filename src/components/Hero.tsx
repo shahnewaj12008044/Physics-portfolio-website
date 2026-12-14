@@ -142,17 +142,23 @@ export default function Hero({ profile }: { profile: Profile }) {
               <FileText className="h-4 w-4" />
               Experience
             </button>
-            {profile.cvUrl && (
+            {(profile.cvLinks && profile.cvLinks.length > 0
+              ? profile.cvLinks
+              : profile.cvUrl
+                ? [{ label: "Download CV", href: profile.cvUrl }]
+                : []
+            ).map((cv) => (
               <a
-                href={profile.cvUrl}
+                key={cv.href}
+                href={cv.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-quantum-green/40 bg-quantum-green/10 px-6 py-3 text-sm font-semibold text-quantum-green transition-colors hover:bg-quantum-green/20"
               >
                 <Download className="h-4 w-4" />
-                Download CV
+                {cv.label}
               </a>
-            )}
+            ))}
           </motion.div>
 
           <motion.p
