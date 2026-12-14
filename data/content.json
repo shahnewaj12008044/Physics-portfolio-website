@@ -49,8 +49,8 @@
     },
     {
       "id": "academic",
-      "label": "Academic & Training",
-      "description": "Research training, courses and language certificates."
+      "label": "Academic Records & Training",
+      "description": "University marksheets, research training, courses and language certificates."
     },
     {
       "id": "leadership",
@@ -85,6 +85,36 @@
       "order": 1
     },
     {
+      "id": "cert-marksheet-1",
+      "title": "1st Year Marksheet",
+      "issuer": "University of Chittagong",
+      "date": "2021",
+      "description": "First year academic transcript, Department of Physics.",
+      "category": "academic",
+      "image": "/certificates/marksheet-1st-year.png",
+      "order": 0
+    },
+    {
+      "id": "cert-marksheet-2",
+      "title": "2nd Year Marksheet",
+      "issuer": "University of Chittagong",
+      "date": "2022",
+      "description": "Second year academic transcript, Department of Physics.",
+      "category": "academic",
+      "image": "/certificates/marksheet-2nd-year.png",
+      "order": 1
+    },
+    {
+      "id": "cert-marksheet-3",
+      "title": "3rd Year Certificate",
+      "issuer": "University of Chittagong",
+      "date": "2023",
+      "description": "Third year academic completion certificate.",
+      "category": "academic",
+      "image": "/certificates/marksheet-3rd-year.png",
+      "order": 2
+    },
+    {
       "id": "cert-physics-cu",
       "title": "Research Training: From Zero to Publication",
       "issuer": "Bangladesh Advanced Research Training Center (BARTC)",
@@ -92,7 +122,7 @@
       "description": "Certificate of completion for a research training course, 18–31 August 2025.",
       "category": "academic",
       "image": "/certificates/physics-cu.jpg",
-      "order": 0
+      "order": 3
     },
     {
       "id": "cert-data-science-math",
@@ -102,7 +132,7 @@
       "description": "Online course authorized by Duke University and offered through Coursera.",
       "category": "academic",
       "image": "/certificates/data-science-math.jpeg",
-      "order": 1
+      "order": 4
     },
     {
       "id": "cert-british-council",
@@ -112,7 +142,7 @@
       "description": "36-hour self-study module “Studies, Work and the Big World” at upper-intermediate (B2) level.",
       "category": "academic",
       "image": "/certificates/british-council-english.jpg",
-      "order": 2
+      "order": 5
     },
     {
       "id": "cert-mern",
@@ -122,7 +152,7 @@
       "description": "TypeScript, Node, Express, React, Redux, Next.js and MongoDB.",
       "category": "academic",
       "image": "/certificates/mern-stack.jpg",
-      "order": 3
+      "order": 6
     },
     {
       "id": "cert-doc13",
@@ -161,7 +191,7 @@
       "title": "Theoretical Evaluation of Level-Density Effects in the Fe(n,p)Mn Reactions",
       "abstract": "Excitation functions for all four Fe(n,p)Mn reactions computed with the TALYS reaction code under four nuclear level-density models (CTFG, BSFG, GSM and HFB), then benchmarked against the EXFOR record and the TENDL-2023, JEFF-3.3, JENDL-5 and ENDF/B-VIII.1 libraries. A ratio-to-mean spread metric from 1 to 20 MeV quantifies how far the models diverge and shows a strongly isotope-dependent sensitivity to the level-density choice. For the least-measured isotopes, level density is the dominant source of theoretical uncertainty across most of the excitation function.",
       "authors": "Marzan Matubbar, Md. Shahnewaj Al Hasan, Sams Rafsan Rahim, MD. Abdulla Al Raihan, Sakibul Islam Shihab, Khamrul Hasan, A. K. M. Rezaur Rahman",
-      "venue": "Applied Radiation and Isotopes · Under review",
+      "venue": "Ongoing",
       "date": "",
       "driveLink": "https://drive.google.com/file/d/14eB0ykDVxnagzTNe87E1Eqi6EVgb4SOh/view",
       "links": [
@@ -185,7 +215,7 @@
       "title": "Reaction-Conditioned Reliability Assessment of 56Fe Neutron Cross-Section Predictions under Operational Experiment-Group, Publication and Chronological EXFOR Holdouts",
       "abstract": "Reaction-conditioned residual-risk screening applied to 17,329 reaction-harmonized EXFOR measurements of 56Fe, drawn from 135 experiment groups across five neutron-induced channels. Under nested experiment-group holdout the experiment-balanced error falls by about 12 percent while every group stays represented, a reduction that matched-random retention does not reproduce. The method is offered as an empirical diagnostic that complements evaluated libraries, covariance assessment and expert review, not as physical uncertainty quantification.",
       "authors": "Mustofa Khalid Ovi, Md. Shahnewaj Al Hasan, Mst. Ummey Habiba Musfika, Md. Salman Shamil, A. K. M. Rezaur Rahman, Md. Masum Rana Pramanik",
-      "venue": "Under review",
+      "venue": "Ongoing",
       "date": "",
       "driveLink": "https://drive.google.com/file/d/1yNxj9JG0BFiPRa2nWAPXJMm3x_P5mGfw/view?usp=sharing",
       "tags": [
@@ -200,11 +230,11 @@
     {
       "id": "paper-cr-ntof",
       "title": "Neutron capture on 50Cr and 53Cr from the n_TOF resonance parameters: library comparison, average parameters, statistical-model limits and a test evaluation",
-      "abstract": "Uses the n_TOF resonance parameters for 50Cr and 53Cr to compare the evaluated libraries, derive average resonance parameters, test the limits of statistical-model calculations and build a test evaluation.",
+      "abstract": "Re-analysis of the 50Cr and 53Cr resonance parameters (1 to 100 keV) from the CERN n_TOF measurement. ENDF/B-VIII.1 capture kernels exceed the measured ones by median factors of 1.11 (50Cr) and 1.66 (53Cr) through larger radiation widths. The data give s-wave spacings of 16.8 and 8.8 keV and strength functions consistent with RIPL-3, while most TALYS 2.26 model combinations overpredict the 10 to 100 keV capture. A test evaluation that scales the ENDF/B-VIII.1 radiation widths gives 30 keV Maxwellian-averaged cross sections of 35.5 ± 2.3 mb (50Cr) and 30.6 ± 2.0 mb (53Cr) and lowers the natural-chromium value by 16.7 ± 2.0%.",
       "authors": "Md Shahnewaj Al Hasan, Asma Jahan Priya, Mustofa Khalid Ovi, Marzan Matubbar, Fateama Akter Sumaiya, MD. Abdulla Al Raihan, Sams Rafsan Rahim, A. K. M. Rezaur Rahman",
-      "venue": "Manuscript in preparation",
+      "venue": "Ongoing",
       "date": "",
-      "driveLink": "",
+      "driveLink": "https://drive.google.com/file/d/1xUwQKMdp8J_uyJR7n2VdjSPze8TQK2Hg/view",
       "tags": [
         "Neutron Capture",
         "50,53Cr",
