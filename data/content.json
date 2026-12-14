@@ -85,6 +85,16 @@
       "order": 1
     },
     {
+      "id": "cert-ielts",
+      "title": "IELTS Academic: Overall Band 7.0 (CEFR C1)",
+      "issuer": "British Council · IDP · Cambridge English",
+      "date": "Aug 2026",
+      "description": "Listening 7.5, Reading 7.0, Writing 6.0, Speaking 6.5. Test date 21 August 2026. Candidate ID and date of birth hidden.",
+      "category": "academic",
+      "image": "/certificates/ielts-academic.jpg",
+      "order": 0
+    },
+    {
       "id": "cert-marksheet-1",
       "title": "1st Year Marksheet",
       "issuer": "University of Chittagong",
@@ -92,7 +102,7 @@
       "description": "First year academic transcript, Department of Physics.",
       "category": "academic",
       "image": "/certificates/marksheet-1st-year.png",
-      "order": 0
+      "order": 1
     },
     {
       "id": "cert-marksheet-2",
@@ -102,7 +112,7 @@
       "description": "Second year academic transcript, Department of Physics.",
       "category": "academic",
       "image": "/certificates/marksheet-2nd-year.png",
-      "order": 1
+      "order": 2
     },
     {
       "id": "cert-marksheet-3",
@@ -112,7 +122,7 @@
       "description": "Third year academic completion certificate.",
       "category": "academic",
       "image": "/certificates/marksheet-3rd-year.png",
-      "order": 2
+      "order": 3
     },
     {
       "id": "cert-physics-cu",
@@ -122,7 +132,7 @@
       "description": "Certificate of completion for a research training course, 18–31 August 2025.",
       "category": "academic",
       "image": "/certificates/physics-cu.jpg",
-      "order": 3
+      "order": 4
     },
     {
       "id": "cert-data-science-math",
@@ -132,7 +142,7 @@
       "description": "Online course authorized by Duke University and offered through Coursera.",
       "category": "academic",
       "image": "/certificates/data-science-math.jpeg",
-      "order": 4
+      "order": 5
     },
     {
       "id": "cert-british-council",
@@ -142,7 +152,7 @@
       "description": "36-hour self-study module “Studies, Work and the Big World” at upper-intermediate (B2) level.",
       "category": "academic",
       "image": "/certificates/british-council-english.jpg",
-      "order": 5
+      "order": 6
     },
     {
       "id": "cert-mern",
@@ -152,7 +162,7 @@
       "description": "TypeScript, Node, Express, React, Redux, Next.js and MongoDB.",
       "category": "academic",
       "image": "/certificates/mern-stack.jpg",
-      "order": 6
+      "order": 7
     },
     {
       "id": "cert-doc13",
@@ -289,7 +299,7 @@
   "languages": [
     {
       "id": "ielts",
-      "title": "IELTS Academic",
+      "title": "IELTS Academic (CEFR C1)",
       "overall": "7.0",
       "date": "21 Aug 2026",
       "bands": [
@@ -310,7 +320,7 @@
           "value": "6.0"
         }
       ],
-      "image": ""
+      "image": "/certificates/ielts-academic.jpg"
     }
   ],
   "skills": [
