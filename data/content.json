@@ -200,7 +200,7 @@
     {
       "id": "paper-cr-ntof",
       "title": "Neutron capture on 50Cr and 53Cr from the n_TOF resonance parameters: library comparison, average parameters, statistical-model limits and a test evaluation",
-      "abstract": "Re-analysis of n_TOF resonance data for neutron capture on 50Cr and 53Cr: a comparison with the evaluated libraries, extraction of average resonance parameters, the limits of statistical-model (TALYS) calculations, and a test evaluation checked with OpenMC and NJOY.",
+      "abstract": "Uses the n_TOF resonance parameters for 50Cr and 53Cr to compare the evaluated libraries, derive average resonance parameters, test the limits of statistical-model calculations and build a test evaluation.",
       "authors": "Md Shahnewaj Al Hasan, Asma Jahan Priya, Mustofa Khalid Ovi, Marzan Matubbar, Fateama Akter Sumaiya, MD. Abdulla Al Raihan, Sams Rafsan Rahim, A. K. M. Rezaur Rahman",
       "venue": "Manuscript in preparation",
       "date": "",
