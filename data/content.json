@@ -201,7 +201,7 @@
       "title": "Theoretical Evaluation of Level-Density Effects in the Fe(n,p)Mn Reactions",
       "abstract": "Excitation functions for all four Fe(n,p)Mn reactions computed with the TALYS reaction code under four nuclear level-density models (CTFG, BSFG, GSM and HFB), then benchmarked against the EXFOR record and the TENDL-2023, JEFF-3.3, JENDL-5 and ENDF/B-VIII.1 libraries. A ratio-to-mean spread metric from 1 to 20 MeV quantifies how far the models diverge and shows a strongly isotope-dependent sensitivity to the level-density choice. For the least-measured isotopes, level density is the dominant source of theoretical uncertainty across most of the excitation function.",
       "authors": "Marzan Matubbar, Md. Shahnewaj Al Hasan, Sams Rafsan Rahim, MD. Abdulla Al Raihan, Sakibul Islam Shihab, Khamrul Hasan, A. K. M. Rezaur Rahman",
-      "venue": "Ongoing",
+      "venue": "Applied Radiation and Isotopes · Under review",
       "date": "",
       "driveLink": "https://drive.google.com/file/d/14eB0ykDVxnagzTNe87E1Eqi6EVgb4SOh/view",
       "links": [
@@ -225,7 +225,7 @@
       "title": "Reaction-Conditioned Reliability Assessment of 56Fe Neutron Cross-Section Predictions under Operational Experiment-Group, Publication and Chronological EXFOR Holdouts",
       "abstract": "Reaction-conditioned residual-risk screening applied to 17,329 reaction-harmonized EXFOR measurements of 56Fe, drawn from 135 experiment groups across five neutron-induced channels. Under nested experiment-group holdout the experiment-balanced error falls by about 12 percent while every group stays represented, a reduction that matched-random retention does not reproduce. The method is offered as an empirical diagnostic that complements evaluated libraries, covariance assessment and expert review, not as physical uncertainty quantification.",
       "authors": "Mustofa Khalid Ovi, Md. Shahnewaj Al Hasan, Mst. Ummey Habiba Musfika, Md. Salman Shamil, A. K. M. Rezaur Rahman, Md. Masum Rana Pramanik",
-      "venue": "Ongoing",
+      "venue": "Under review",
       "date": "",
       "driveLink": "https://drive.google.com/file/d/1yNxj9JG0BFiPRa2nWAPXJMm3x_P5mGfw/view?usp=sharing",
       "tags": [
