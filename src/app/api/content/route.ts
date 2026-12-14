@@ -8,8 +8,9 @@ export const dynamic = "force-dynamic";
 const SESSION_COOKIE = "admin_session";
 
 function isAuthed(): boolean {
+  const secret = process.env.ADMIN_SESSION_SECRET;
   const token = cookies().get(SESSION_COOKIE)?.value;
-  return Boolean(token && token === process.env.ADMIN_SESSION_SECRET);
+  return Boolean(secret && token && token === secret);
 }
 
 // GET — public: return current content

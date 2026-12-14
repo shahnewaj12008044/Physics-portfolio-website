@@ -2,7 +2,13 @@
 
 import { useRef } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, FileText, MapPin, MousePointerClick } from "lucide-react";
+import {
+  ArrowRight,
+  Download,
+  FileText,
+  MapPin,
+  MousePointerClick,
+} from "lucide-react";
 import FissionCanvas from "./FissionCanvas";
 import type { Profile } from "@/lib/types";
 
@@ -101,6 +107,23 @@ export default function Hero({ profile }: { profile: Profile }) {
             {profile.location}
           </motion.div>
 
+          {profile.highlights && profile.highlights.length > 0 && (
+            <motion.div
+              variants={item}
+              className="mt-5 flex flex-wrap justify-center gap-2 lg:justify-start"
+            >
+              {profile.highlights.map((h) => (
+                <span
+                  key={h.label}
+                  className="rounded-full border border-slate-700 bg-void-800/70 px-3 py-1 text-xs text-slate-300"
+                >
+                  {h.label}{" "}
+                  <span className="font-semibold text-quantum-cyan">{h.value}</span>
+                </span>
+              ))}
+            </motion.div>
+          )}
+
           <motion.div
             variants={item}
             className="mt-7 flex flex-wrap items-center justify-center gap-4 lg:justify-start"
@@ -113,12 +136,23 @@ export default function Hero({ profile }: { profile: Profile }) {
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </button>
             <button
-              onClick={() => go("certificates")}
+              onClick={() => go("experience")}
               className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-void-800/50 px-6 py-3 text-sm font-semibold text-slate-200 backdrop-blur transition-colors hover:border-quantum-cyan/50 hover:text-white"
             >
               <FileText className="h-4 w-4" />
-              Certificates
+              Experience
             </button>
+            {profile.cvUrl && (
+              <a
+                href={profile.cvUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-quantum-green/40 bg-quantum-green/10 px-6 py-3 text-sm font-semibold text-quantum-green transition-colors hover:bg-quantum-green/20"
+              >
+                <Download className="h-4 w-4" />
+                Download CV
+              </a>
+            )}
           </motion.div>
 
           <motion.p

@@ -62,8 +62,8 @@ export default function Research({ papers }: { papers: ResearchPaper[] }) {
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
           Neutron-induced reaction cross sections, screened against the
-          experimental EXFOR record and the major evaluated libraries. Every
-          paper below is readable in full without leaving this page.
+          experimental EXFOR record and the major evaluated libraries. Papers
+          with a shared draft can be read in full on this page.
         </p>
       </motion.div>
 
@@ -154,42 +154,57 @@ export default function Research({ papers }: { papers: ResearchPaper[] }) {
                   )}
 
                   {/* ---- Actions ---- */}
-                  <div className="mt-6 flex flex-wrap items-center gap-3">
-                    <button
-                      onClick={() => toggle(paper.id)}
-                      disabled={!hasDoc}
-                      className="inline-flex items-center gap-2 rounded-full bg-quantum-cyan px-5 py-2.5 text-sm font-semibold text-void-950 shadow-glow transition-all hover:shadow-glow-lg disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400 disabled:shadow-none"
-                    >
-                      <FileText className="h-4 w-4" />
-                      {isOpen ? "Hide paper" : "Read full paper"}
-                      <ChevronDown
-                        className={`h-4 w-4 transition-transform ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
+                  {(hasDoc || (paper.links && paper.links.length > 0)) && (
+                    <div className="mt-6 flex flex-wrap items-center gap-3">
+                      {hasDoc && (
+                        <>
+                          <button
+                            onClick={() => toggle(paper.id)}
+                            className="inline-flex items-center gap-2 rounded-full bg-quantum-cyan px-5 py-2.5 text-sm font-semibold text-void-950 shadow-glow transition-all hover:shadow-glow-lg"
+                          >
+                            <FileText className="h-4 w-4" />
+                            {isOpen ? "Hide paper" : "Read full paper"}
+                            <ChevronDown
+                              className={`h-4 w-4 transition-transform ${
+                                isOpen ? "rotate-180" : ""
+                              }`}
+                            />
+                          </button>
 
-                    <button
-                      onClick={() => setFullscreen(paper)}
-                      disabled={!hasDoc}
-                      className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-void-800/60 px-5 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-quantum-cyan/50 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
-                    >
-                      <Maximize2 className="h-4 w-4" />
-                      Fullscreen
-                    </button>
+                          <button
+                            onClick={() => setFullscreen(paper)}
+                            className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-void-800/60 px-5 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-quantum-cyan/50 hover:text-white"
+                          >
+                            <Maximize2 className="h-4 w-4" />
+                            Fullscreen
+                          </button>
 
-                    {hasDoc && (
-                      <a
-                        href={embed.replace("/preview", "/view")}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-slate-400 transition-colors hover:text-quantum-cyan"
-                      >
-                        <ExternalLink className="h-4 w-4" />
-                        Open in Drive
-                      </a>
-                    )}
-                  </div>
+                          <a
+                            href={embed.replace("/preview", "/view")}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-slate-400 transition-colors hover:text-quantum-cyan"
+                          >
+                            <ExternalLink className="h-4 w-4" />
+                            Open in Drive
+                          </a>
+                        </>
+                      )}
+
+                      {paper.links?.map((link) => (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-full border border-quantum-green/30 px-4 py-2.5 text-sm font-medium text-quantum-green transition-colors hover:bg-quantum-green/10"
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* ---- Inline Drive reader ---- */}

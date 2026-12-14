@@ -27,7 +27,7 @@ export default function About({ profile }: { profile: Profile }) {
           About
         </div>
         <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
-          Where physics meets <span className="text-gradient">code</span>
+          From nuclear models to <span className="text-gradient">evaluated data</span>
         </h2>
       </motion.div>
 
@@ -44,13 +44,14 @@ export default function About({ profile }: { profile: Profile }) {
             <Atom className="h-6 w-6 text-quantum-cyan" />
           </div>
           <h3 className="mb-2 font-display text-xl font-semibold text-white">
-            Physics Background
+            Research focus
           </h3>
           <p className="text-sm leading-relaxed text-slate-400">
-            Focused on nuclear physics and quantum mechanics, with hands-on
-            computational modeling of neutron-induced reactions, cross-section
-            evaluation, and level-density systematics. Committed to rigorous,
-            curiosity-driven research.
+            Nuclear reaction modelling and cross-section evaluation for
+            neutron-induced reactions, nuclear level densities, and
+            fusion-relevant nuclear data for reactor materials. I compare
+            TALYS calculations against the EXFOR record and the major
+            evaluated libraries.
           </p>
           <button
             onClick={() => go("research")}
@@ -73,12 +74,13 @@ export default function About({ profile }: { profile: Profile }) {
             <Code2 className="h-6 w-6 text-quantum-green" />
           </div>
           <h3 className="mb-2 font-display text-xl font-semibold text-white">
-            Full-Stack Development
+            Computational skills
           </h3>
           <p className="text-sm leading-relaxed text-slate-400">
-            Building modern web applications with Next.js, React, TypeScript,
-            and Node.js. Comfortable across the stack — from interactive
-            front-end animation to API and database design.
+            Python pipelines for retrieving, cleaning and validating EXFOR
+            data, library testing with OpenMC and NJOY, and reproducible
+            analysis with Git and LaTeX. I also build web tools with Next.js
+            and TypeScript, including this site.
           </p>
         </motion.div>
       </div>

@@ -10,7 +10,7 @@ A modern, responsive scholarship portfolio for a physics researcher and full-sta
 - **Categorized certificates gallery** — filterable tabs (Voluntary, Marksheets/Academic, Leadership, Physics Competition) with 3D tilt cards and a zoom modal.
 - **Research section (primary focus)** — its own section directly below the hero, with each paper's Google Drive PDF embedded inline so readers stay on the site, plus a fullscreen modal and a direct Drive link.
 - **Contact section** — social links with copy-to-clipboard and a mailto contact form.
-- **Admin CMS at `/admin`** — password login; edit profile, papers, and certificates; reorder items; changes persist to `data/content.json`.
+- **Admin CMS at `/admin`** — password login (disabled unless `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` are both set; there is no default password); edit profile, papers, and certificates; reorder items; changes persist to `data/content.json`.
 
 ## Tech Stack
 

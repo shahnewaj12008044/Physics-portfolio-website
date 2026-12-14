@@ -2,18 +2,37 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Home, User, Award, Mail, Atom, BookOpen } from "lucide-react";
+import {
+  Home,
+  User,
+  Award,
+  Mail,
+  Atom,
+  BookOpen,
+  GraduationCap,
+  Users,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const LINKS = [
-  { id: "home", label: "Home", short: "Home", icon: Home },
-  { id: "research", label: "Research", short: "Research", icon: BookOpen },
-  { id: "about", label: "About", short: "About", icon: User },
-  { id: "certificates", label: "Certificates", short: "Certs", icon: Award },
-  { id: "contact", label: "Contact", short: "Contact", icon: Mail },
+const ALL_LINKS = [
+  { id: "home", label: "Home", short: "Home", icon: Home, mobile: true },
+  { id: "research", label: "Research", short: "Research", icon: BookOpen, mobile: true },
+  { id: "about", label: "About", short: "About", icon: User, mobile: false },
+  { id: "experience", label: "Experience", short: "CV", icon: GraduationCap, mobile: true },
+  { id: "leadership", label: "Leadership", short: "Lead", icon: Users, mobile: true },
+  { id: "certificates", label: "Certificates", short: "Certs", icon: Award, mobile: true },
+  { id: "contact", label: "Contact", short: "Contact", icon: Mail, mobile: true },
 ];
 
-export default function Navbar() {
+export default function Navbar({
+  showLeadership = true,
+}: {
+  showLeadership?: boolean;
+}) {
+  const LINKS = ALL_LINKS.filter(
+    (l) => showLeadership || l.id !== "leadership"
+  );
+  const MOBILE_LINKS = LINKS.filter((l) => l.mobile);
   const [active, setActive] = useState("home");
   const [scrolled, setScrolled] = useState(false);
 
@@ -33,7 +52,8 @@ export default function Navbar() {
 
     sections.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showLeadership]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -113,7 +133,7 @@ export default function Navbar() {
       >
         <div className="glass-strong w-full border-x-0 border-b-0 border-t border-slate-700/50 px-1 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2">
           <div className="flex w-full items-stretch">
-            {LINKS.map((link) => {
+            {MOBILE_LINKS.map((link) => {
               const Icon = link.icon;
               const isActive = active === link.id;
               return (

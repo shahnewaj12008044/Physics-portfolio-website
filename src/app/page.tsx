@@ -3,6 +3,8 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Research from "@/components/Research";
 import About from "@/components/About";
+import Experience from "@/components/Experience";
+import Leadership from "@/components/Leadership";
 import Certificates from "@/components/Certificates";
 import Contact from "@/components/Contact";
 
@@ -14,10 +16,23 @@ export default async function HomePage() {
 
   return (
     <main className="relative min-h-screen bg-void-950 pb-24 md:pb-0">
-      <Navbar />
+      <Navbar
+        showLeadership={
+          (content.leadership?.length ?? 0) > 0 ||
+          (content.gallery?.length ?? 0) > 0
+        }
+      />
       <Hero profile={content.profile} />
       <Research papers={content.papers} />
       <About profile={content.profile} />
+      <Experience
+        education={content.education}
+        experience={content.experience}
+        languages={content.languages}
+        skills={content.skills}
+        awards={content.awards}
+      />
+      <Leadership leadership={content.leadership} gallery={content.gallery} />
       <Certificates
         categories={content.categories}
         certificates={content.certificates}

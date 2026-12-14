@@ -66,7 +66,7 @@ export default function CertificatesEditor({
         date: new Date().getFullYear().toString(),
         description: "",
         category: activeCat,
-        image: "/certificates/placeholder.png",
+        image: "",
         order: nextOrder,
       },
     ]);

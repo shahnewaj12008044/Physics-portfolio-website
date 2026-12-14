@@ -1,8 +1,8 @@
 {
   "profile": {
     "name": "Md Shahnewaj Al Hasan",
-    "headline": "Physics Researcher & Full-Stack Web Developer",
-    "bio": "Undergraduate physics student at the University of Chittagong with a passion for nuclear physics and quantum mechanics. Pursuing research at the intersection of nuclear theory and fusion technology, I aim to contribute to the development of clean, sustainable energy through advanced plasma physics and nuclear fusion science. I am seeking a scholarship to further explore fusion reactor design and computational nuclear physics.",
+    "headline": "Nuclear Data & Reaction Modelling · Final-Year Physics Undergraduate",
+    "bio": "Final-year physics undergraduate at the University of Chittagong working on nuclear reaction modelling and nuclear data evaluation. My research covers neutron-induced reactions on 56Fe and 50,53Cr with TALYS, EXFOR, OpenMC and NJOY, and I am especially interested in fusion-relevant nuclear data for reactor materials.",
     "location": "Chittagong, Bangladesh",
     "avatar": "",
     "socials": [
@@ -14,195 +14,162 @@
       },
       {
         "label": "GitHub",
-        "value": "github.com/shahnewaj",
+        "value": "github.com/shahnewaj12008044",
         "href": "https://github.com/shahnewaj12008044",
         "icon": "github"
       },
       {
         "label": "LinkedIn",
-        "value": "linkedin.com/in/shahnewaj",
+        "value": "linkedin.com/in/shahnewajalhasan",
         "href": "https://www.linkedin.com/in/shahnewajalhasan/",
         "icon": "linkedin"
+      }
+    ],
+    "cvUrl": "",
+    "highlights": [
+      {
+        "label": "CGPA",
+        "value": "3.52 / 4.00"
       },
       {
-        "label": "Google Scholar",
-        "value": "scholar.google.com",
-        "href": "https://scholar.google.com/",
-        "icon": "scholar"
+        "label": "IELTS Academic",
+        "value": "7.0"
+      },
+      {
+        "label": "Research Assistant",
+        "value": "NDA Lab, CU"
       }
     ]
   },
   "categories": [
     {
-      "id": "voluntary",
-      "label": "Voluntary",
-      "description": "Community service and volunteering engagements."
+      "id": "physics",
+      "label": "Physics Competitions",
+      "description": "Physics competitions and olympiads."
     },
     {
       "id": "academic",
-      "label": "Marksheets & Academic Records",
-      "description": "Official transcripts and academic performance records."
+      "label": "Academic & Training",
+      "description": "Research training, courses and language certificates."
     },
     {
       "id": "leadership",
       "label": "Leadership",
-      "description": "Leadership roles and organizational responsibilities."
+      "description": "Leadership programmes and workshops."
     },
     {
-      "id": "physics",
-      "label": "Physics Competition",
-      "description": "Physics olympiads, competitions, and subject achievements."
+      "id": "voluntary",
+      "label": "Voluntary",
+      "description": "Volunteering and science outreach."
     }
   ],
   "certificates": [
     {
-      "id": "cert-volunteer",
-      "title": "Volunteer Service Recognition",
-      "issuer": "Community Organization",
-      "date": "2023",
-      "description": "Recognition for dedicated voluntary community service.",
-      "category": "voluntary",
-      "image": "/certificates/volunteer.png",
+      "id": "cert-physics-974",
+      "title": "Bronze Medal, University Physics Competition 2025",
+      "issuer": "University Physics Competition",
+      "date": "2025",
+      "description": "Bronze Medal winner, team entry representing the University of Chittagong.",
+      "category": "physics",
+      "image": "/certificates/physics-974.png",
       "order": 0
     },
     {
-      "id": "cert-marksheet-1",
-      "title": "1st Year Marksheet",
-      "issuer": "University of Chittagong",
-      "date": "2021",
-      "description": "First year academic transcript, Department of Physics.",
-      "category": "academic",
-      "image": "/certificates/marksheet-1st-year.png",
-      "order": 0
-    },
-    {
-      "id": "cert-marksheet-2",
-      "title": "2nd Year Marksheet",
-      "issuer": "University of Chittagong",
-      "date": "2022",
-      "description": "Second year academic transcript, Department of Physics.",
-      "category": "academic",
-      "image": "/certificates/marksheet-2nd-year.png",
+      "id": "cert-doc13-2",
+      "title": "Bangladesh Physics Olympiad 2018, Regional Round: 6th Place",
+      "issuer": "Bangladesh Physics Olympiad Committee",
+      "date": "2018",
+      "description": "6th position in the regional round of the 8th Dutch-Bangla Bank–Prothom Alo Bangladesh Physics Olympiad.",
+      "category": "physics",
+      "image": "/certificates/document-13-2.jpg",
       "order": 1
     },
     {
-      "id": "cert-marksheet-3",
-      "title": "3rd Year Certificate",
-      "issuer": "University of Chittagong",
-      "date": "2023",
-      "description": "Third year academic completion certificate.",
+      "id": "cert-physics-cu",
+      "title": "Complete Research Training: From Zero to Publication",
+      "issuer": "Bangladesh Advanced Research Training Center (BARTC)",
+      "date": "Aug 2025",
+      "description": "Certificate of completion for a research training course, 18–31 August 2025.",
       "category": "academic",
-      "image": "/certificates/marksheet-3rd-year.png",
-      "order": 2
-    },
-    {
-      "id": "cert-british-council",
-      "title": "British Council English Certificate",
-      "issuer": "British Council",
-      "date": "2022",
-      "description": "English language proficiency certification.",
-      "category": "academic",
-      "image": "/certificates/british-council-english.jpg",
-      "order": 3
+      "image": "/certificates/physics-cu.jpg",
+      "order": 0
     },
     {
       "id": "cert-data-science-math",
       "title": "Data Science Math Skills",
-      "issuer": "Coursera",
-      "date": "2023",
-      "description": "Mathematics foundations for data science.",
+      "issuer": "Duke University · Coursera",
+      "date": "Feb 2025",
+      "description": "Online course authorized by Duke University and offered through Coursera.",
       "category": "academic",
       "image": "/certificates/data-science-math.jpeg",
-      "order": 4
+      "order": 1
+    },
+    {
+      "id": "cert-british-council",
+      "title": "English Online Self-Study: Studies, Work and the Big World (Level B2)",
+      "issuer": "British Council",
+      "date": "2025",
+      "description": "36-hour upper-intermediate (B2) English self-study module.",
+      "category": "academic",
+      "image": "/certificates/british-council-english.jpg",
+      "order": 2
     },
     {
       "id": "cert-mern",
-      "title": "MERN Stack Certification",
-      "issuer": "Online Academy",
+      "title": "Next Level Web Development (Full-stack Track)",
+      "issuer": "Programming Hero",
       "date": "2023",
-      "description": "Full-stack development with MongoDB, Express, React, and Node.js.",
+      "description": "TypeScript, Node, Express, React, Redux, Next.js and MongoDB.",
       "category": "academic",
       "image": "/certificates/mern-stack.jpg",
-      "order": 5
+      "order": 3
     },
     {
       "id": "cert-doc13",
-      "title": "Leadership Certificate",
-      "issuer": "Student Organization",
-      "date": "2023",
-      "description": "Recognition of leadership and organizational contribution.",
+      "title": "Student Leadership Development Workshops (SLDW)",
+      "issuer": "U.S. Embassy Dhaka · BCCP",
+      "date": "Mar–Jun 2023",
+      "description": "Leadership development workshop series, March to June 2023.",
       "category": "leadership",
       "image": "/certificates/document-13.jpg",
       "order": 0
     },
     {
       "id": "cert-doc13-1",
-      "title": "Leadership Certificate II",
-      "issuer": "Student Organization",
+      "title": "18th CUDS Debate & Public Speaking Workshop",
+      "issuer": "Chittagong University Debating Society",
       "date": "2023",
-      "description": "Additional leadership recognition.",
+      "description": "Debate and public speaking workshop, March to June 2023.",
       "category": "leadership",
       "image": "/certificates/document-13-1.jpg",
       "order": 1
     },
     {
-      "id": "cert-doc13-2",
-      "title": "Leadership Certificate III",
-      "issuer": "Student Organization",
-      "date": "2023",
-      "description": "Additional leadership recognition.",
-      "category": "leadership",
-      "image": "/certificates/document-13-2.jpg",
-      "order": 2
-    },
-    {
-      "id": "cert-physics-cu",
-      "title": "Physics Achievement — University of Chittagong",
-      "issuer": "University of Chittagong",
-      "date": "2023",
-      "description": "Recognition in physics at the University of Chittagong.",
-      "category": "physics",
-      "image": "/certificates/physics-cu.jpg",
+      "id": "cert-volunteer",
+      "title": "Volunteer, 11th Bangladesh Junior Science Olympiad",
+      "issuer": "Bangladesh Junior Science Olympiad",
+      "date": "2025",
+      "description": "Certificate of recognition for volunteer work at BdJSO 2025.",
+      "category": "voluntary",
+      "image": "/certificates/volunteer.png",
       "order": 0
-    },
-    {
-      "id": "cert-physics-974",
-      "title": "Physics Competition Award",
-      "issuer": "Physics Society",
-      "date": "2022",
-      "description": "Award for outstanding performance in physics competition.",
-      "category": "physics",
-      "image": "/certificates/physics-974.png",
-      "order": 1
     }
   ],
   "papers": [
     {
-      "id": "paper-fe56-residual-risk",
-      "title": "Reaction-Conditioned Residual-Risk Screening of 56Fe Neutron Cross-Section Predictions Using EXFOR Data",
-      "abstract": "Reaction-conditioned residual-risk screening applied to 17,329 reaction-harmonized EXFOR measurements of 56Fe, drawn from 135 experiment groups across five neutron-induced channels. Under nested experiment-group holdout the experiment-balanced error falls by about 12 percent while every group stays represented, a reduction that matched-random retention does not reproduce. The method is offered as an empirical diagnostic that complements evaluated libraries, covariance assessment and expert review, not as physical uncertainty quantification.",
-      "authors": "Mustofa Khalid Ovi, Md. Shahnewaj Al Hasan, Mst. Ummey Habiba Musfika, Md. Salman Shamil, A. K. M. Rezaur Rahman, Md. Masum Rana Pramanik",
-      "venue": "International Journal of Modern Physics E · Under review",
-      "date": "",
-      "driveLink": "https://drive.google.com/file/d/1yNxj9JG0BFiPRa2nWAPXJMm3x_P5mGfw/view?usp=sharing",
-      "tags": [
-        "Neutron Cross Sections",
-        "56Fe",
-        "EXFOR",
-        "Residual-Risk Screening",
-        "TALYS",
-        "Nuclear Data"
-      ],
-      "order": 0
-    },
-    {
       "id": "paper-level-density-fe-np",
-      "title": "Theoretical Evaluation of Level-Density Effects in Neutron-Induced Fe(n,p)Mn Reactions",
+      "title": "Theoretical Evaluation of Level-Density Effects in the Fe(n,p)Mn Reactions",
       "abstract": "Excitation functions for all four Fe(n,p)Mn reactions computed with the TALYS reaction code under four nuclear level-density models (CTFG, BSFG, GSM and HFB), then benchmarked against the EXFOR record and the TENDL-2023, JEFF-3.3, JENDL-5 and ENDF/B-VIII.1 libraries. A ratio-to-mean spread metric from 1 to 20 MeV quantifies how far the models diverge and shows a strongly isotope-dependent sensitivity to the level-density choice. For the least-measured isotopes, level density is the dominant source of theoretical uncertainty across most of the excitation function.",
       "authors": "Marzan Matubbar, Md. Shahnewaj Al Hasan, Sams Rafsan Rahim, MD. Abdulla Al Raihan, Sakibul Islam Shihab, Khamrul Hasan, A. K. M. Rezaur Rahman",
-      "venue": "Department of Physics, University of Chittagong · Manuscript",
+      "venue": "Applied Radiation and Isotopes · Under review",
       "date": "",
-      "driveLink": "https://drive.google.com/file/d/1C-csgXgwxlfMCnmHPZN_YjaqPCTpnTOD/view?usp=sharing",
+      "driveLink": "https://drive.google.com/file/d/14eB0ykDVxnagzTNe87E1Eqi6EVgb4SOh/view",
+      "links": [
+        {
+          "label": "SSRN preprint",
+          "href": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7511692"
+        }
+      ],
       "tags": [
         "Nuclear Level Density",
         "(n,p) Cross Sections",
@@ -211,7 +178,197 @@
         "Neutron Dosimetry",
         "EXFOR"
       ],
+      "order": 0
+    },
+    {
+      "id": "paper-fe56-residual-risk",
+      "title": "Reaction-Conditioned Reliability Assessment of 56Fe Neutron Cross-Section Predictions under Operational Experiment-Group, Publication and Chronological EXFOR Holdouts",
+      "abstract": "Reaction-conditioned residual-risk screening applied to 17,329 reaction-harmonized EXFOR measurements of 56Fe, drawn from 135 experiment groups across five neutron-induced channels. Under nested experiment-group holdout the experiment-balanced error falls by about 12 percent while every group stays represented, a reduction that matched-random retention does not reproduce. The method is offered as an empirical diagnostic that complements evaluated libraries, covariance assessment and expert review, not as physical uncertainty quantification.",
+      "authors": "Mustofa Khalid Ovi, Md. Shahnewaj Al Hasan, Mst. Ummey Habiba Musfika, Md. Salman Shamil, A. K. M. Rezaur Rahman, Md. Masum Rana Pramanik",
+      "venue": "Under review",
+      "date": "",
+      "driveLink": "https://drive.google.com/file/d/1yNxj9JG0BFiPRa2nWAPXJMm3x_P5mGfw/view?usp=sharing",
+      "tags": [
+        "Neutron Cross Sections",
+        "56Fe",
+        "EXFOR",
+        "Holdout Validation",
+        "Nuclear Data"
+      ],
       "order": 1
+    },
+    {
+      "id": "paper-cr-ntof",
+      "title": "Neutron capture on 50Cr and 53Cr from the n_TOF resonance parameters: library comparison, average parameters, statistical-model limits and a test evaluation",
+      "abstract": "Re-analysis of n_TOF resonance data for neutron capture on 50Cr and 53Cr: a comparison with the evaluated libraries, extraction of average resonance parameters, the limits of statistical-model (TALYS) calculations, and a test evaluation checked with OpenMC and NJOY.",
+      "authors": "Md Shahnewaj Al Hasan, Asma Jahan Priya, Mustofa Khalid Ovi, Marzan Matubbar, Fateama Akter Sumaiya, MD. Abdulla Al Raihan, Sams Rafsan Rahim, A. K. M. Rezaur Rahman",
+      "venue": "Manuscript in preparation",
+      "date": "",
+      "driveLink": "",
+      "tags": [
+        "Neutron Capture",
+        "50,53Cr",
+        "n_TOF",
+        "Resonance Parameters",
+        "TALYS",
+        "OpenMC",
+        "NJOY"
+      ],
+      "order": 2
     }
-  ]
+  ],
+  "education": [
+    {
+      "id": "edu-bsc",
+      "title": "BSc (Hons) in Physics",
+      "org": "University of Chittagong",
+      "period": "2022 – 2027 (expected)",
+      "detail": "CGPA 3.52 / 4.00 through third year (3.50, 3.56, 3.50)."
+    },
+    {
+      "id": "edu-hsc",
+      "title": "Higher Secondary Certificate (Science)",
+      "org": "Notre Dame College, Dhaka",
+      "period": "2018 – 2020",
+      "detail": "GPA 5.00 / 5.00."
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-nda",
+      "title": "Research Assistant",
+      "org": "Nuclear Data Analysis (NDA) Lab, Department of Physics, University of Chittagong",
+      "period": "May 2026 – present",
+      "detail": "Supervisor: Prof. Dr. A. K. M. Rezaur Rahman",
+      "points": [
+        "TALYS cross-section calculations and nuclear level-density comparisons",
+        "Python pipelines to retrieve and parse EXFOR data, with experiment-group, publication and chronological holdouts",
+        "Re-analysis of n_TOF 50,53Cr resonance data with TALYS and Monte Carlo",
+        "Testing evaluated libraries with OpenMC and NJOY"
+      ]
+    },
+    {
+      "id": "exp-autolinium",
+      "title": "Business Development Executive",
+      "org": "Autolinium (AI software agency)",
+      "period": "Mar 2026 – present",
+      "detail": "",
+      "points": []
+    }
+  ],
+  "languages": [
+    {
+      "id": "ielts",
+      "title": "IELTS Academic",
+      "overall": "7.0",
+      "date": "21 Aug 2026",
+      "bands": [
+        {
+          "label": "Listening",
+          "value": "7.5"
+        },
+        {
+          "label": "Reading",
+          "value": "7.0"
+        },
+        {
+          "label": "Speaking",
+          "value": "6.5"
+        },
+        {
+          "label": "Writing",
+          "value": "6.0"
+        }
+      ],
+      "image": ""
+    }
+  ],
+  "skills": [
+    {
+      "group": "Nuclear data & codes",
+      "items": [
+        "TALYS 2.2",
+        "EXFOR",
+        "OpenMC",
+        "NJOY"
+      ]
+    },
+    {
+      "group": "Evaluated libraries",
+      "items": [
+        "ENDF/B",
+        "JEFF",
+        "JENDL",
+        "CENDL"
+      ]
+    },
+    {
+      "group": "Programming & tools",
+      "items": [
+        "Python",
+        "Matplotlib",
+        "Git / GitHub",
+        "LaTeX",
+        "VS Code / Colab"
+      ]
+    },
+    {
+      "group": "Web development",
+      "items": [
+        "MERN stack",
+        "Next.js",
+        "TypeScript"
+      ]
+    }
+  ],
+  "leadership": [
+    {
+      "id": "lead-physics-club",
+      "title": "Founding Member",
+      "org": "Chittagong University Physics Club",
+      "period": "2024 – present",
+      "detail": ""
+    },
+    {
+      "id": "lead-ek-takay",
+      "title": "Assistant General Secretary",
+      "org": "Ek Takay Shikkha",
+      "period": "Present",
+      "detail": ""
+    },
+    {
+      "id": "lead-cucsu",
+      "title": "Candidate, Science and Technology Secretary",
+      "org": "CUCSU Election",
+      "period": "Oct 2025",
+      "detail": "916 votes from an electorate of over 27,500."
+    },
+    {
+      "id": "lead-bdjso",
+      "title": "Volunteer",
+      "org": "11th Bangladesh Junior Science Olympiad",
+      "period": "2025",
+      "detail": ""
+    },
+    {
+      "id": "lead-sldw",
+      "title": "Participant",
+      "org": "Student Leadership Development Workshops (SLDW)",
+      "period": "Mar – Jun 2023",
+      "detail": ""
+    }
+  ],
+  "awards": [
+    {
+      "id": "award-upc",
+      "title": "Bronze Medal, University Physics Competition",
+      "period": "2025"
+    },
+    {
+      "id": "award-bdpho",
+      "title": "6th Place, Bangladesh Physics Olympiad (Regional Round)",
+      "period": "2018"
+    }
+  ],
+  "gallery": []
 }

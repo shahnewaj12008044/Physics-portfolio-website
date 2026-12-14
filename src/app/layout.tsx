@@ -10,17 +10,26 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Md Shahnewaj Al Hasan — Physics & Web Development Portfolio",
+  title: "Md Shahnewaj Al Hasan | Nuclear Data & Reaction Modelling",
   description:
-    "Scholarship application portfolio highlighting academic achievements in physics and full-stack web development expertise.",
+    "Research portfolio of Md Shahnewaj Al Hasan, final-year physics undergraduate at the University of Chittagong working on nuclear reaction modelling and nuclear data evaluation with TALYS, EXFOR, OpenMC and NJOY.",
   keywords: [
+    "nuclear data",
+    "nuclear reaction modelling",
+    "neutron cross sections",
+    "TALYS",
+    "EXFOR",
+    "OpenMC",
+    "NJOY",
     "physics",
-    "nuclear physics",
-    "quantum mechanics",
-    "web development",
-    "portfolio",
-    "scholarship",
+    "University of Chittagong",
   ],
+  openGraph: {
+    title: "Md Shahnewaj Al Hasan | Nuclear Data & Reaction Modelling",
+    description:
+      "Final-year physics undergraduate working on nuclear reaction modelling and nuclear data evaluation.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
