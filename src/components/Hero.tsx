@@ -4,12 +4,12 @@ import { useRef } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
-  Download,
   FileText,
   MapPin,
   MousePointerClick,
 } from "lucide-react";
 import FissionCanvas from "./FissionCanvas";
+import CvMenu from "./CvMenu";
 import type { Profile } from "@/lib/types";
 
 const container = {
@@ -142,23 +142,15 @@ export default function Hero({ profile }: { profile: Profile }) {
               <FileText className="h-4 w-4" />
               Experience
             </button>
-            {(profile.cvLinks && profile.cvLinks.length > 0
-              ? profile.cvLinks
-              : profile.cvUrl
-                ? [{ label: "Download CV", href: profile.cvUrl }]
-                : []
-            ).map((cv) => (
-              <a
-                key={cv.href}
-                href={cv.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-quantum-green/40 bg-quantum-green/10 px-6 py-3 text-sm font-semibold text-quantum-green transition-colors hover:bg-quantum-green/20"
-              >
-                <Download className="h-4 w-4" />
-                {cv.label}
-              </a>
-            ))}
+            <CvMenu
+              links={
+                profile.cvLinks && profile.cvLinks.length > 0
+                  ? profile.cvLinks
+                  : profile.cvUrl
+                    ? [{ label: "Download CV", href: profile.cvUrl }]
+                    : []
+              }
+            />
           </motion.div>
 
           <motion.p
