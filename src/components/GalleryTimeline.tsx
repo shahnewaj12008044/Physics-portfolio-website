@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
@@ -28,6 +28,20 @@ export default function GalleryTimeline({
     [sections]
   );
   const [open, setOpen] = useState<GalleryItem | null>(null);
+
+  // Photos above an event change height as they load, which pushes a
+  // "#gallery-..." jump off its heading. Re-align once they have loaded.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const go = () => document.getElementById(id)?.scrollIntoView({ block: "start" });
+    const timers = [300, 1200, 2500].map((ms) => window.setTimeout(go, ms));
+    window.addEventListener("load", go, { once: true });
+    return () => {
+      timers.forEach((t) => window.clearTimeout(t));
+      window.removeEventListener("load", go);
+    };
+  }, []);
 
   const card = (p: GalleryItem, pal: EventPalette) =>
     p.embed ? (
