@@ -564,6 +564,13 @@
       "intro": "Candidate for Science and ICT Secretary (ballot 08) in the Chittagong University Central Students' Union election.",
       "items": [
         {
+          "id": "g-cucsu-campaign-video",
+          "title": "Campaign video",
+          "video": "/videos/cucsu-campaign.mp4",
+          "poster": "/videos/cucsu-campaign-poster.jpg",
+          "order": 0
+        },
+        {
           "id": "g-cucsu-2025",
           "title": "Campaign poster, ballot 08",
           "image": "/gallery/cucsu-2025.jpg",

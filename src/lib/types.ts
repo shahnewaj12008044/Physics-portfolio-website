@@ -102,6 +102,9 @@ export interface GalleryItem {
   image?: string; // path under /public or remote URL (photos)
   embed?: string; // iframe src for a video (Google Drive preview or a public Facebook video)
   portrait?: boolean; // tall video frame (reels)
+  video?: string; // self-hosted video file under /public
+  poster?: string; // still shown before the video plays
+  subtitles?: string; // WebVTT file for the video's CC button
   order: number;
 }
 

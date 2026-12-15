@@ -44,7 +44,33 @@ export default function GalleryTimeline({
   }, []);
 
   const card = (p: GalleryItem, pal: EventPalette) =>
-    p.embed ? (
+    p.video ? (
+      <div
+        key={p.id}
+        className={`${pal.card} mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl`}
+      >
+        <video
+          controls
+          preload="metadata"
+          playsInline
+          poster={p.poster}
+          className="block aspect-video w-full bg-black"
+        >
+          <source src={p.video} type="video/mp4" />
+          {p.subtitles && (
+            <track kind="subtitles" srcLang="en" label="English" src={p.subtitles} />
+          )}
+        </video>
+        <div className="p-4">
+          <p className="text-sm font-semibold text-white">{p.title}</p>
+          {(p.caption || p.date) && (
+            <p className="mt-1 text-xs text-slate-200">
+              {[p.caption, p.date].filter(Boolean).join(" · ")}
+            </p>
+          )}
+        </div>
+      </div>
+    ) : p.embed ? (
       <div
         key={p.id}
         className={`${pal.card} mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl`}

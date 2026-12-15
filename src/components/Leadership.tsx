@@ -15,7 +15,7 @@ const fadeUp = {
 
 function countLabel(items: GalleryItem[]) {
   const photos = items.filter((i) => i.image).length;
-  const videos = items.filter((i) => i.embed).length;
+  const videos = items.filter((i) => i.embed || i.video).length;
   const parts = [];
   if (photos) parts.push(`${photos} photo${photos > 1 ? "s" : ""}`);
   if (videos) parts.push(`${videos} video${videos > 1 ? "s" : ""}`);
