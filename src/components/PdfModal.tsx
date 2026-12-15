@@ -36,7 +36,7 @@ export default function PdfModal({ paper, onClose }: Props) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-void-950/85 p-0 backdrop-blur-sm sm:p-6"
+          className="theme-dark fixed inset-0 z-[100] flex items-center justify-center bg-void-950/85 p-0 backdrop-blur-sm sm:p-6"
         >
           <motion.div
             initial={{ scale: 0.95, opacity: 0, y: 20 }}

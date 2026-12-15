@@ -32,7 +32,7 @@ export default function CertificateModal({ certificate, onClose }: Props) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-void-950/85 p-4 backdrop-blur-sm"
+          className="theme-dark fixed inset-0 z-[100] flex items-center justify-center bg-void-950/85 p-4 backdrop-blur-sm"
         >
           <motion.div
             initial={{ scale: 0.9, opacity: 0, y: 20 }}

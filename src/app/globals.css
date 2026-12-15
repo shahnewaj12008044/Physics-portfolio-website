@@ -95,3 +95,145 @@ section[id] {
     scroll-behavior: auto;
   }
 }
+
+
+/* ------------------------------------------------------------------
+   Light theme for everything below the hero. The hero keeps the dark
+   animated look; sections inside .theme-light switch to a readable
+   off-white page. Modals and lightboxes opt out with .theme-dark.
+   ------------------------------------------------------------------ */
+.theme-light {
+  background-color: #f7f9fc;
+  color: #0f172a;
+}
+
+/* Smooth dark-to-light hand-off under the hero */
+.hero-to-light {
+  height: 9rem;
+  background: linear-gradient(
+    180deg,
+    #05070d 0%,
+    #0c1626 18%,
+    #24364d 38%,
+    #6b7f96 60%,
+    #c9d4e0 82%,
+    #f7f9fc 100%
+  );
+}
+
+.theme-light .glass:not(.theme-dark *) {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+}
+
+.theme-light .text-gradient:not(.theme-dark *) {
+  background: linear-gradient(120deg, #0e7490, #047857 60%, #1d4ed8);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.theme-light input:not(.theme-dark *)::placeholder,
+.theme-light textarea:not(.theme-dark *)::placeholder {
+  color: #94a3b8;
+}
+
+.theme-light .text-white:not(.theme-dark *) {
+  color: #0f172a;
+}
+
+.theme-light .text-slate-200:not(.theme-dark *) {
+  color: #1e293b;
+}
+
+.theme-light .text-slate-300:not(.theme-dark *) {
+  color: #334155;
+}
+
+.theme-light .text-slate-400:not(.theme-dark *),
+.theme-light .text-slate-600:not(.theme-dark *) {
+  color: #475569;
+}
+
+.theme-light .text-slate-500:not(.theme-dark *) {
+  color: #64748b;
+}
+
+.theme-light .text-quantum-cyan:not(.theme-dark *),
+.theme-light .text-quantum-cyan\/80:not(.theme-dark *),
+.theme-light .text-quantum-cyan\/70:not(.theme-dark *),
+.theme-light .text-quantum-cyan\/60:not(.theme-dark *) {
+  color: #0e7490;
+}
+
+.theme-light .text-quantum-green:not(.theme-dark *) {
+  color: #047857;
+}
+
+.theme-light .hover\:text-white:not(.theme-dark *):hover {
+  color: #0f172a;
+}
+
+.theme-light .hover\:text-quantum-cyan:not(.theme-dark *):hover {
+  color: #0e7490;
+}
+
+.theme-light .bg-void-900:not(.theme-dark *),
+.theme-light .bg-void-800:not(.theme-dark *),
+.theme-light .bg-void-900\/60:not(.theme-dark *),
+.theme-light .bg-void-800\/60:not(.theme-dark *) {
+  background-color: #f1f5f9;
+}
+
+.theme-light .hover\:bg-void-700:not(.theme-dark *):hover {
+  background-color: #e2e8f0;
+}
+
+.theme-light .border-slate-700:not(.theme-dark *),
+.theme-light .border-slate-700\/60:not(.theme-dark *),
+.theme-light .border-slate-700\/50:not(.theme-dark *),
+.theme-light .border-slate-700\/40:not(.theme-dark *),
+.theme-light .border-slate-800:not(.theme-dark *) {
+  border-color: #e2e8f0;
+}
+
+.theme-light .bg-quantum-cyan\/5:not(.theme-dark *) {
+  background-color: rgba(14, 116, 144, 0.06);
+}
+
+.theme-light .bg-quantum-cyan\/10:not(.theme-dark *) {
+  background-color: rgba(14, 116, 144, 0.1);
+}
+
+.theme-light .border-quantum-cyan\/10:not(.theme-dark *),
+.theme-light .border-quantum-cyan\/20:not(.theme-dark *),
+.theme-light .border-quantum-cyan\/30:not(.theme-dark *) {
+  border-color: rgba(14, 116, 144, 0.28);
+}
+
+.theme-light .hover\:border-quantum-cyan\/50:not(.theme-dark *):hover {
+  border-color: rgba(14, 116, 144, 0.5);
+}
+
+.theme-light .focus\:border-quantum-cyan:not(.theme-dark *):focus {
+  border-color: #0e7490;
+}
+
+.theme-light .bg-quantum-green\/5:not(.theme-dark *),
+.theme-light .bg-quantum-green\/10:not(.theme-dark *) {
+  background-color: rgba(4, 120, 87, 0.08);
+}
+
+.theme-light .hover\:bg-quantum-green\/10:not(.theme-dark *):hover,
+.theme-light .hover\:bg-quantum-green\/15:not(.theme-dark *):hover,
+.theme-light .hover\:bg-quantum-green\/20:not(.theme-dark *):hover {
+  background-color: rgba(4, 120, 87, 0.14);
+}
+
+.theme-light .border-quantum-green\/20:not(.theme-dark *),
+.theme-light .border-quantum-green\/30:not(.theme-dark *),
+.theme-light .border-quantum-green\/40:not(.theme-dark *) {
+  border-color: rgba(4, 120, 87, 0.3);
+}

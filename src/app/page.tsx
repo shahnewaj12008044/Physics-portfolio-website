@@ -15,7 +15,7 @@ export default async function HomePage() {
   const content = await getContent();
 
   return (
-    <main className="relative min-h-screen bg-void-950 pb-24 md:pb-0">
+    <main className="relative min-h-screen bg-void-950">
       <Navbar
         showLeadership={
           (content.leadership?.length ?? 0) > 0 ||
@@ -24,25 +24,28 @@ export default async function HomePage() {
         }
       />
       <Hero profile={content.profile} />
-      <Research papers={content.papers} />
-      <About profile={content.profile} />
-      <Experience
-        education={content.education}
-        experience={content.experience}
-        languages={content.languages}
-        skills={content.skills}
-        awards={content.awards}
-      />
-      <Leadership
-        leadership={content.leadership}
-        gallery={content.gallery}
-        sections={content.gallerySections}
-      />
-      <Certificates
-        categories={content.categories}
-        certificates={content.certificates}
-      />
-      <Contact profile={content.profile} />
+      <div className="theme-light pb-24 md:pb-0">
+        <div className="hero-to-light" aria-hidden />
+        <Research papers={content.papers} />
+        <About profile={content.profile} />
+        <Experience
+          education={content.education}
+          experience={content.experience}
+          languages={content.languages}
+          skills={content.skills}
+          awards={content.awards}
+        />
+        <Leadership
+          leadership={content.leadership}
+          gallery={content.gallery}
+          sections={content.gallerySections}
+        />
+        <Certificates
+          categories={content.categories}
+          certificates={content.certificates}
+        />
+        <Contact profile={content.profile} />
+      </div>
     </main>
   );
 }

@@ -187,7 +187,7 @@ export default function Leadership({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setOpen(null)}
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-void-950/90 p-4 backdrop-blur"
+            className="theme-dark fixed inset-0 z-[60] flex items-center justify-center bg-void-950/90 p-4 backdrop-blur"
           >
             <div
               onClick={(e) => e.stopPropagation()}
