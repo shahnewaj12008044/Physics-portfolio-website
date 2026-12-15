@@ -57,7 +57,7 @@ export default function CertificateCard({
           sizes="(max-width: 768px) 100vw, 33vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-void-950/80 via-transparent to-transparent" />
+        <div className="cert-overlay absolute inset-0 bg-gradient-to-t from-void-950/80 via-transparent to-transparent" />
       </div>
 
       <div className="p-4">

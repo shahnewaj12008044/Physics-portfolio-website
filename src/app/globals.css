@@ -109,14 +109,19 @@ section[id] {
 
 /* Smooth dark-to-light hand-off under the hero */
 .hero-to-light {
-  height: 9rem;
+  height: 14rem;
   background: linear-gradient(
     180deg,
     #05070d 0%,
-    #0c1626 18%,
-    #24364d 38%,
-    #6b7f96 60%,
-    #c9d4e0 82%,
+    #070c16 10%,
+    #0b1624 20%,
+    #10243a 30%,
+    #1c3a52 40%,
+    #33566d 50%,
+    #557789 60%,
+    #8098a8 70%,
+    #adbfcb 80%,
+    #d6e0e8 90%,
     #f7f9fc 100%
   );
 }
@@ -236,4 +241,8 @@ section[id] {
 .theme-light .border-quantum-green\/30:not(.theme-dark *),
 .theme-light .border-quantum-green\/40:not(.theme-dark *) {
   border-color: rgba(4, 120, 87, 0.3);
+}
+
+.theme-light .cert-overlay:not(.theme-dark *) {
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.12), transparent 45%);
 }
