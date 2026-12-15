@@ -81,7 +81,7 @@
       "date": "2025",
       "description": "Bronze Medal winner, team entry representing the University of Chittagong.",
       "category": "physics",
-      "image": "/certificates/physics-974.png",
+      "image": "/certificates/physics-974.jpg",
       "order": 0
     },
     {
@@ -111,7 +111,7 @@
       "date": "2021",
       "description": "First year academic transcript, Department of Physics.",
       "category": "academic",
-      "image": "/certificates/marksheet-1st-year.png",
+      "image": "/certificates/marksheet-1st-year.jpg",
       "order": 1
     },
     {
@@ -121,7 +121,7 @@
       "date": "2022",
       "description": "Second year academic transcript, Department of Physics.",
       "category": "academic",
-      "image": "/certificates/marksheet-2nd-year.png",
+      "image": "/certificates/marksheet-2nd-year.jpg",
       "order": 2
     },
     {
@@ -131,7 +131,7 @@
       "date": "2023",
       "description": "Third year academic completion certificate.",
       "category": "academic",
-      "image": "/certificates/marksheet-3rd-year.png",
+      "image": "/certificates/marksheet-3rd-year.jpg",
       "order": 3
     },
     {
@@ -566,9 +566,8 @@
         {
           "id": "g-cucsu-campaign-video",
           "title": "Campaign video",
-          "video": "/videos/cucsu-campaign.mp4",
-          "poster": "/videos/cucsu-campaign-poster.jpg",
-          "order": 0
+          "order": 0,
+          "embed": "https://drive.google.com/file/d/1kQgj4JByVoBPHdiXh93M-YSD1QTGFIIO/preview"
         },
         {
           "id": "g-cucsu-2025",

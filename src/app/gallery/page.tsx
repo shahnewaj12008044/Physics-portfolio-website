@@ -4,7 +4,8 @@ import { ArrowLeft, Images } from "lucide-react";
 import { getContent } from "@/lib/content";
 import GalleryTimeline from "@/components/GalleryTimeline";
 
-export const dynamic = "force-dynamic";
+// Built once and served from the CDN; refreshed in the background at most hourly.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Gallery | Md Shahnewaj Al Hasan",

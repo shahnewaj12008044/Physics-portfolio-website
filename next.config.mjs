@@ -14,6 +14,7 @@ const nextConfig = {
     // it; without this the home page and /api/content throw ENOENT on Vercel.
     outputFileTracingIncludes: {
       "/": ["./data/content.json"],
+      "/gallery": ["./data/content.json"],
       "/api/content": ["./data/content.json"],
     },
   },

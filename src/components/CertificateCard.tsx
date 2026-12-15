@@ -49,7 +49,7 @@ export default function CertificateCard({
       }}
       className="group glass relative overflow-hidden rounded-2xl text-left transition-shadow duration-300 hover:shadow-glow"
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-void-900">
+      <div className="img-skeleton relative aspect-[4/3] w-full overflow-hidden bg-void-900">
         <Image
           src={certificate.image}
           alt={certificate.title}

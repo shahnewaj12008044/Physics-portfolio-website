@@ -8,8 +8,8 @@ import Leadership from "@/components/Leadership";
 import Certificates from "@/components/Certificates";
 import Contact from "@/components/Contact";
 
-// Always read the latest JSON so admin edits appear without a rebuild.
-export const dynamic = "force-dynamic";
+// Built once and served from the CDN; refreshed in the background at most hourly.
+export const revalidate = 3600;
 
 export default async function HomePage() {
   const content = await getContent();

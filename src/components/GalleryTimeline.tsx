@@ -106,7 +106,7 @@ export default function GalleryTimeline({
         onClick={() => setOpen(p)}
         className={`group ${pal.card} mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl text-left transition-transform hover:-translate-y-0.5`}
       >
-        <div className="overflow-hidden">
+        <div className="img-skeleton overflow-hidden">
           <Image
             src={p.image}
             alt={p.title}

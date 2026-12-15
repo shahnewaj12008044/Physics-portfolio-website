@@ -114,7 +114,7 @@ export default function Leadership({
                   href={`/gallery#gallery-${g.id}`}
                   className={`group ${pal.card} flex flex-col overflow-hidden rounded-2xl transition-transform hover:-translate-y-1`}
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-black/30">
+                  <div className="img-skeleton relative aspect-[4/3] w-full overflow-hidden bg-black/30">
                     {cover?.image ? (
                       <Image
                         src={cover.image}
