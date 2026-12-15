@@ -19,7 +19,8 @@ export default async function HomePage() {
       <Navbar
         showLeadership={
           (content.leadership?.length ?? 0) > 0 ||
-          (content.gallery?.length ?? 0) > 0
+          (content.gallery?.length ?? 0) > 0 ||
+          (content.gallerySections?.length ?? 0) > 0
         }
       />
       <Hero profile={content.profile} />
@@ -32,7 +33,11 @@ export default async function HomePage() {
         skills={content.skills}
         awards={content.awards}
       />
-      <Leadership leadership={content.leadership} gallery={content.gallery} />
+      <Leadership
+        leadership={content.leadership}
+        gallery={content.gallery}
+        sections={content.gallerySections}
+      />
       <Certificates
         categories={content.categories}
         certificates={content.certificates}

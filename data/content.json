@@ -420,102 +420,243 @@
       "period": "2018"
     }
   ],
-  "gallery": [
+  "gallery": [],
+  "gallerySections": [
     {
-      "id": "g-sldw-badge",
-      "title": "Community Role Model badge",
-      "caption": "Student Leadership Development Workshops, BCCP with the U.S. Embassy Dhaka",
-      "date": "2023",
-      "image": "/gallery/sldw-badge.jpg",
+      "id": "sldw",
+      "title": "Student Leadership Development Workshops",
+      "period": "1st year · 2023",
+      "intro": "My first event at university: a 3-day workshop run by BCCP with the U.S. Embassy Dhaka. I received the Community Role Model badge for my performance.",
+      "items": [
+        {
+          "id": "g-sldw-badge",
+          "title": "Community Role Model badge",
+          "image": "/gallery/sldw-badge.jpg",
+          "order": 1
+        },
+        {
+          "id": "g-sldw-badge-ceremony",
+          "title": "Receiving the Community Role Model badge",
+          "image": "/gallery/sldw-badge-ceremony.jpg",
+          "caption": "SLDW closing seminar",
+          "order": 2
+        },
+        {
+          "id": "g-sldw-speaking",
+          "title": "Speaking at the workshop",
+          "image": "/gallery/sldw-speaking.jpg",
+          "order": 3
+        },
+        {
+          "id": "g-sldw-discussion",
+          "title": "Sharing ideas in a session",
+          "image": "/gallery/sldw-discussion.jpg",
+          "order": 4
+        },
+        {
+          "id": "g-sldw-team",
+          "title": "Presenting our team's community campaign",
+          "image": "/gallery/sldw-team.jpg",
+          "order": 5
+        },
+        {
+          "id": "g-sldw-groupwork",
+          "title": "Group work with a workshop facilitator",
+          "image": "/gallery/sldw-groupwork.jpg",
+          "order": 6
+        },
+        {
+          "id": "g-sldw-certificate",
+          "title": "Receiving the SLDW certificate",
+          "image": "/gallery/sldw-certificate.jpg",
+          "order": 7
+        },
+        {
+          "id": "g-team-titans",
+          "title": "Team Titans project",
+          "caption": "Our team ran a good touch, bad touch awareness seminar for children in a remote slum area.",
+          "embed": "https://drive.google.com/file/d/1AYV9jgSFY24dU9ucWTs6Hj73iYbi7IW5/preview",
+          "order": 8
+        }
+      ],
       "order": 1
     },
     {
-      "id": "g-sldw-badge-ceremony",
-      "title": "Receiving the Community Role Model badge",
-      "caption": "SLDW closing seminar",
-      "date": "2023",
-      "image": "/gallery/sldw-badge-ceremony.jpg",
+      "id": "debate",
+      "title": "Inter-department debate tournament",
+      "period": "2nd year",
+      "intro": "Runner-up with my team in an inter-department debate tournament at the University of Chittagong.",
+      "items": [
+        {
+          "id": "g-team-award",
+          "title": "Runner-up crest with my debate team",
+          "image": "/gallery/team-award.jpg",
+          "order": 1
+        }
+      ],
       "order": 2
     },
     {
-      "id": "g-sldw-speaking",
-      "title": "Speaking at the leadership workshops",
-      "caption": "Student Leadership Development Workshops (SLDW)",
-      "date": "2023",
-      "image": "/gallery/sldw-speaking.jpg",
+      "id": "ek-takay-shikkha",
+      "title": "Ek Takay Shikkha",
+      "period": "Volunteer · Assistant General Secretary",
+      "intro": "Ek Takay Shikkha (education for one taka) teaches and supports underprivileged children. I volunteer with the team and serve as Assistant General Secretary on the 2026-27 executive committee.",
+      "items": [
+        {
+          "id": "g-et-classroom",
+          "title": "Teaching a class",
+          "image": "/gallery/et-classroom.jpg",
+          "order": 1
+        },
+        {
+          "id": "g-et-selfie",
+          "title": "With the children after class",
+          "image": "/gallery/et-selfie.jpg",
+          "order": 2
+        },
+        {
+          "id": "g-et-distribution",
+          "title": "Handing out supplies to children",
+          "image": "/gallery/et-distribution.jpg",
+          "order": 3
+        },
+        {
+          "id": "g-et-gift",
+          "title": "Giving a gift bag to a student",
+          "image": "/gallery/et-gift.jpg",
+          "order": 4
+        },
+        {
+          "id": "g-ek-takay-shikkha",
+          "title": "At the Ek Takay Shikkha stall",
+          "image": "/gallery/ek-takay-shikkha.jpg",
+          "order": 5
+        },
+        {
+          "id": "g-et-frame",
+          "title": "Ek Takay Shikkha profile frame",
+          "image": "/gallery/et-frame.jpg",
+          "order": 6
+        },
+        {
+          "id": "g-et-committee",
+          "title": "Assistant General Secretary, Executive Committee 2026-27",
+          "image": "/gallery/et-committee.jpg",
+          "order": 7
+        },
+        {
+          "id": "g-et-jobfair",
+          "title": "Chattogram Job Fair 2026",
+          "image": "/gallery/et-jobfair.jpg",
+          "caption": "20 July 2026",
+          "order": 8
+        }
+      ],
       "order": 3
     },
     {
-      "id": "g-sldw-discussion",
-      "title": "Sharing ideas in an SLDW session",
-      "caption": "Student Leadership Development Workshops (SLDW)",
-      "date": "2023",
-      "image": "/gallery/sldw-discussion.jpg",
+      "id": "cucsu",
+      "title": "CUCSU election 2025",
+      "period": "3rd year · 2025",
+      "intro": "Candidate for Science and ICT Secretary (ballot 08) in the Chittagong University Central Students' Union election.",
+      "items": [
+        {
+          "id": "g-cucsu-2025",
+          "title": "Campaign poster, ballot 08",
+          "image": "/gallery/cucsu-2025.jpg",
+          "order": 1
+        },
+        {
+          "id": "g-cucsu-poster-ballot8",
+          "title": "Campaign poster",
+          "image": "/gallery/cucsu-poster-ballot8.jpg",
+          "order": 2
+        },
+        {
+          "id": "g-cucsu-poster-vote",
+          "title": "“From 8 to ∞” poster",
+          "image": "/gallery/cucsu-poster-vote.jpg",
+          "order": 3
+        },
+        {
+          "id": "g-cucsu-poster-blue",
+          "title": "Candidate poster",
+          "image": "/gallery/cucsu-poster-blue.jpg",
+          "order": 4
+        },
+        {
+          "id": "g-cucsu-poster-ballot",
+          "title": "Candidate poster, ballot 08",
+          "image": "/gallery/cucsu-poster-ballot.jpg",
+          "order": 5
+        },
+        {
+          "id": "g-cucsu-manifesto",
+          "title": "My manifesto (in Bangla)",
+          "image": "/gallery/cucsu-manifesto.jpg",
+          "order": 6
+        },
+        {
+          "id": "g-cucsu-portfolio-qr",
+          "title": "Campaign card linking to this portfolio",
+          "image": "/gallery/cucsu-portfolio-qr.jpg",
+          "order": 7
+        },
+        {
+          "id": "g-cucsu-campaign-1",
+          "title": "Campaigning on campus",
+          "image": "/gallery/cucsu-campaign-1.jpg",
+          "order": 8
+        },
+        {
+          "id": "g-cucsu-campaign-2",
+          "title": "Handing out leaflets",
+          "image": "/gallery/cucsu-campaign-2.jpg",
+          "order": 9
+        },
+        {
+          "id": "g-cucsu-campaign-3",
+          "title": "Meeting students",
+          "image": "/gallery/cucsu-campaign-3.jpg",
+          "order": 10
+        },
+        {
+          "id": "g-cucsu-campaign-4",
+          "title": "Campaigning on campus",
+          "image": "/gallery/cucsu-campaign-4.jpg",
+          "order": 11
+        },
+        {
+          "id": "g-cucsu-campaign-5",
+          "title": "Talking with voters",
+          "image": "/gallery/cucsu-campaign-5.jpg",
+          "order": 12
+        },
+        {
+          "id": "g-cucsu-campaign-6",
+          "title": "Handing out leaflets",
+          "image": "/gallery/cucsu-campaign-6.jpg",
+          "order": 13
+        }
+      ],
       "order": 4
     },
     {
-      "id": "g-sldw-team",
-      "title": "Presenting our team's community campaign",
-      "caption": "Student Leadership Development Workshops (SLDW)",
-      "date": "2023",
-      "image": "/gallery/sldw-team.jpg",
+      "id": "cupc",
+      "title": "Chittagong University Physics Club (CUPC)",
+      "period": "",
+      "intro": "A student club for discovering the universe through physics. More photos coming soon.",
+      "items": [
+        {
+          "id": "g-cupc-intro",
+          "title": "Introducing the Chittagong University Physics Club",
+          "caption": "Video from the club's Facebook page",
+          "embed": "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2293892844778582%2F&show_text=false&width=267",
+          "portrait": true,
+          "order": 1
+        }
+      ],
       "order": 5
-    },
-    {
-      "id": "g-sldw-groupwork",
-      "title": "Group work with a workshop facilitator",
-      "caption": "Student Leadership Development Workshops (SLDW)",
-      "date": "2023",
-      "image": "/gallery/sldw-groupwork.jpg",
-      "order": 6
-    },
-    {
-      "id": "g-sldw-certificate",
-      "title": "Receiving the SLDW certificate",
-      "caption": "Student Leadership Development Workshops (SLDW)",
-      "date": "2023",
-      "image": "/gallery/sldw-certificate.jpg",
-      "order": 7
-    },
-    {
-      "id": "g-ek-takay-shikkha",
-      "title": "With the Ek Takay Shikkha team",
-      "caption": "Student volunteer organisation, University of Chittagong",
-      "date": "2024",
-      "image": "/gallery/ek-takay-shikkha.jpg",
-      "order": 8
-    },
-    {
-      "id": "g-fundraising",
-      "title": "Fundraising drive with fellow volunteers",
-      "caption": "Community volunteering",
-      "date": "2024",
-      "image": "/gallery/fundraising.jpg",
-      "order": 9
-    },
-    {
-      "id": "g-volunteer-for-bangladesh",
-      "title": "Volunteer for Bangladesh",
-      "caption": "Chattogram District",
-      "date": "2024",
-      "image": "/gallery/volunteer-for-bangladesh.jpg",
-      "order": 10
-    },
-    {
-      "id": "g-team-award",
-      "title": "Team award",
-      "caption": "University of Chittagong",
-      "date": "2025",
-      "image": "/gallery/team-award.jpg",
-      "order": 11
-    },
-    {
-      "id": "g-cucsu-2025",
-      "title": "Candidate for Science and IT Secretary",
-      "caption": "CUCSU (Chittagong University Central Students' Union) election",
-      "date": "2025",
-      "image": "/gallery/cucsu-2025.jpg",
-      "order": 12
     }
   ]
 }

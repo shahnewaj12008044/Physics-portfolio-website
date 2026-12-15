@@ -99,8 +99,19 @@ export interface GalleryItem {
   title: string;
   caption?: string;
   date?: string;
-  image: string; // path under /public or remote URL
+  image?: string; // path under /public or remote URL (photos)
+  embed?: string; // iframe src for a video (Google Drive preview or a public Facebook video)
+  portrait?: boolean; // tall video frame (reels)
   order: number;
+}
+
+export interface GallerySection {
+  id: string;
+  title: string;
+  period?: string; // e.g. "1st year"
+  intro?: string;
+  order: number;
+  items: GalleryItem[];
 }
 
 export interface PortfolioContent {
@@ -115,4 +126,5 @@ export interface PortfolioContent {
   leadership?: TimelineEntry[];
   awards?: Award[];
   gallery?: GalleryItem[];
+  gallerySections?: GallerySection[];
 }
