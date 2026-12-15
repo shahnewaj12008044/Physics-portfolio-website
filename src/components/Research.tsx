@@ -34,7 +34,7 @@ export default function Research({ papers }: { papers: ResearchPaper[] }) {
   // First paper opens by default so the reader lands straight on a document.
   // One reader at a time: the closed panel unmounts, so only a single Drive
   // iframe is ever live on the page.
-  const [openId, setOpenId] = useState<string | null>(sorted[0]?.id ?? null);
+  const [openId, setOpenId] = useState<string | null>(null); // papers open on tap, so the page loads fast
   const [fullscreen, setFullscreen] = useState<ResearchPaper | null>(null);
 
   const toggle = (id: string) =>
