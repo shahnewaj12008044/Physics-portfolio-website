@@ -166,17 +166,17 @@ export default function Experience({
 
         {skills.length > 0 && (
           <Card icon={Wrench} title="Skills">
-            <div className="space-y-4">
+            <div className="space-y-5">
               {skills.map((g) => (
                 <div key={g.group}>
-                  <p className="mb-2 text-xs font-medium text-slate-400">
+                  <p className="mb-2.5 text-sm font-semibold uppercase tracking-wide text-quantum-cyan">
                     {g.group}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {g.items.map((s) => (
                       <span
                         key={s}
-                        className="rounded-full border border-slate-700 bg-void-800 px-2.5 py-0.5 text-xs text-slate-200"
+                        className="rounded-lg border border-slate-500/60 bg-slate-700/60 px-3.5 py-1.5 text-sm font-medium text-white"
                       >
                         {s}
                       </span>
