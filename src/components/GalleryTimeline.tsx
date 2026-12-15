@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { X } from "lucide-react";
+import { Play, X } from "lucide-react";
 import type { GalleryItem, GallerySection } from "@/lib/types";
 import { paletteFor, type EventPalette } from "@/lib/galleryPalette";
 
@@ -28,6 +28,7 @@ export default function GalleryTimeline({
     [sections]
   );
   const [open, setOpen] = useState<GalleryItem | null>(null);
+  const [playing, setPlaying] = useState<Set<string>>(() => new Set());
 
   // Photos above an event change height as they load, which pushes a
   // "#gallery-..." jump off its heading. Re-align once they have loaded.
@@ -82,14 +83,38 @@ export default function GalleryTimeline({
               : "relative aspect-video w-full bg-black"
           }
         >
-          <iframe
-            src={p.embed}
-            title={p.title}
-            loading="lazy"
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            allowFullScreen
-            className="absolute inset-0 h-full w-full border-0"
-          />
+          {playing.has(p.id) ? (
+            <iframe
+              src={p.embed}
+              title={p.title}
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
+              className="absolute inset-0 h-full w-full border-0"
+            />
+          ) : (
+            <button
+              type="button"
+              onClick={() => setPlaying((s) => new Set(s).add(p.id))}
+              aria-label={`Play video: ${p.title}`}
+              className="group absolute inset-0 flex h-full w-full items-center justify-center"
+            >
+              {p.poster ? (
+                <Image
+                  src={p.poster}
+                  alt=""
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              ) : (
+                <span className="absolute inset-0 bg-gradient-to-br from-slate-700 to-slate-900" />
+              )}
+              <span className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/10" />
+              <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white/90 shadow-lg transition-transform group-hover:scale-110">
+                <Play className="ml-1 h-7 w-7 fill-slate-900 text-slate-900" />
+              </span>
+            </button>
+          )}
         </div>
         <div className="p-4">
           <p className="text-sm font-semibold text-white">{p.title}</p>
