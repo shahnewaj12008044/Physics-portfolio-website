@@ -96,7 +96,9 @@ export default function GalleryTimeline({
               type="button"
               onClick={() => setPlaying((s) => new Set(s).add(p.id))}
               aria-label={`Play video: ${p.title}`}
-              className="group absolute inset-0 flex h-full w-full items-center justify-center"
+              className={`group absolute inset-0 flex h-full w-full justify-center ${
+                p.poster && p.portrait ? "items-end pb-10" : "items-center"
+              }`}
             >
               {p.poster ? (
                 <Image
@@ -109,7 +111,7 @@ export default function GalleryTimeline({
               ) : (
                 <span className="absolute inset-0 bg-gradient-to-br from-slate-700 to-slate-900" />
               )}
-              <span className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/10" />
+              <span className="absolute inset-0 bg-black/15 transition-colors group-hover:bg-black/5" />
               <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white/90 shadow-lg transition-transform group-hover:scale-110">
                 <Play className="ml-1 h-7 w-7 fill-slate-900 text-slate-900" />
               </span>
