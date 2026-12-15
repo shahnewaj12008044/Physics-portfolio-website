@@ -111,6 +111,7 @@ export interface GallerySection {
   period?: string; // e.g. "1st year"
   intro?: string;
   order: number;
+  cover?: string; // id of the item shown on the main-page preview tile
   items: GalleryItem[];
 }
 

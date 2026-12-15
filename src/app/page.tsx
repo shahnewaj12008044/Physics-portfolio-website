@@ -24,8 +24,8 @@ export default async function HomePage() {
         }
       />
       <Hero profile={content.profile} />
-      <div className="theme-light pb-24 md:pb-0">
-        <div className="hero-to-light" aria-hidden />
+      <div className="theme-soft pb-24 md:pb-0">
+        <div className="hero-to-soft" aria-hidden />
         <Research papers={content.papers} />
         <About profile={content.profile} />
         <Experience
@@ -35,14 +35,14 @@ export default async function HomePage() {
           skills={content.skills}
           awards={content.awards}
         />
+        <Certificates
+          categories={content.categories}
+          certificates={content.certificates}
+        />
         <Leadership
           leadership={content.leadership}
           gallery={content.gallery}
           sections={content.gallerySections}
-        />
-        <Certificates
-          categories={content.categories}
-          certificates={content.certificates}
         />
         <Contact profile={content.profile} />
       </div>

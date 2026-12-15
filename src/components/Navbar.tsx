@@ -19,8 +19,8 @@ const ALL_LINKS = [
   { id: "research", label: "Research", short: "Research", icon: BookOpen, mobile: true },
   { id: "about", label: "About", short: "About", icon: User, mobile: false },
   { id: "experience", label: "Experience", short: "CV", icon: GraduationCap, mobile: true },
-  { id: "leadership", label: "Leadership", short: "Lead", icon: Users, mobile: true },
   { id: "certificates", label: "Certificates", short: "Certs", icon: Award, mobile: true },
+  { id: "leadership", label: "Leadership", short: "Lead", icon: Users, mobile: true },
   { id: "contact", label: "Contact", short: "Contact", icon: Mail, mobile: true },
 ];
 

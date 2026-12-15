@@ -1,96 +1,41 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
-import { Images, Users, X } from "lucide-react";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowRight, Images, PlayCircle, Users } from "lucide-react";
 import type { GalleryItem, GallerySection, TimelineEntry } from "@/lib/types";
+import { paletteFor } from "@/lib/galleryPalette";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
   show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
 };
 
+function countLabel(items: GalleryItem[]) {
+  const photos = items.filter((i) => i.image).length;
+  const videos = items.filter((i) => i.embed).length;
+  const parts = [];
+  if (photos) parts.push(`${photos} photo${photos > 1 ? "s" : ""}`);
+  if (videos) parts.push(`${videos} video${videos > 1 ? "s" : ""}`);
+  return parts.join(" · ");
+}
+
 export default function Leadership({
   leadership = [],
-  gallery = [],
   sections = [],
 }: {
   leadership?: TimelineEntry[];
   gallery?: GalleryItem[];
   sections?: GallerySection[];
 }) {
-  const photos = useMemo(
-    () => [...gallery].sort((a, b) => a.order - b.order),
-    [gallery]
-  );
   const groups = useMemo(
-    () =>
-      [...sections]
-        .sort((a, b) => a.order - b.order)
-        .map((s) => ({
-          ...s,
-          items: [...s.items].sort((a, b) => a.order - b.order),
-        })),
+    () => [...sections].sort((a, b) => a.order - b.order),
     [sections]
   );
-  const [open, setOpen] = useState<GalleryItem | null>(null);
 
-  if (leadership.length === 0 && photos.length === 0 && groups.length === 0)
-    return null;
-
-  const card = (p: GalleryItem) =>
-    p.embed ? (
-      <div key={p.id} className="glass mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl">
-        <div
-          className={
-            p.portrait
-              ? "relative mx-auto aspect-[9/16] w-full max-w-[320px] bg-black"
-              : "relative aspect-video w-full bg-black"
-          }
-        >
-          <iframe
-            src={p.embed}
-            title={p.title}
-            loading="lazy"
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            allowFullScreen
-            className="absolute inset-0 h-full w-full border-0"
-          />
-        </div>
-        <div className="p-4">
-          <p className="text-sm font-semibold text-white">{p.title}</p>
-          {(p.caption || p.date) && (
-            <p className="mt-1 text-xs text-slate-400">
-              {[p.caption, p.date].filter(Boolean).join(" · ")}
-            </p>
-          )}
-        </div>
-      </div>
-    ) : p.image ? (
-      <button
-        key={p.id}
-        onClick={() => setOpen(p)}
-        className="group glass mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl text-left"
-      >
-        <Image
-          src={p.image}
-          alt={p.title}
-          width={800}
-          height={600}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="h-auto w-full transition-transform duration-500 group-hover:scale-105"
-        />
-        <div className="p-4">
-          <p className="text-sm font-semibold text-white">{p.title}</p>
-          {(p.caption || p.date) && (
-            <p className="mt-1 text-xs text-slate-400">
-              {[p.caption, p.date].filter(Boolean).join(" · ")}
-            </p>
-          )}
-        </div>
-      </button>
-    ) : null;
+  if (leadership.length === 0 && groups.length === 0) return null;
 
   return (
     <section id="leadership" className="relative mx-auto max-w-6xl px-6 py-24">
@@ -121,7 +66,7 @@ export default function Leadership({
               variants={fadeUp}
               className="glass rounded-2xl p-5"
             >
-              <p className="text-[11px] font-medium uppercase tracking-wider text-quantum-cyan/80">
+              <p className="text-[11px] font-medium uppercase tracking-wider text-quantum-cyan">
                 {e.period}
               </p>
               <p className="mt-1 font-semibold text-white">{e.title}</p>
@@ -134,91 +79,75 @@ export default function Leadership({
         </div>
       )}
 
-      {(groups.length > 0 || photos.length > 0) && (
-        <div id="gallery" className="mt-16">
-          <h3 className="mb-10 flex items-center justify-center gap-2 font-display text-xl font-semibold text-white">
-            <Images className="h-5 w-5 text-quantum-cyan" />
-            Gallery
-          </h3>
-          {groups.length > 0 ? (
-            <ol className="relative space-y-16 border-l border-quantum-cyan/20 pl-6 sm:pl-10">
-              {groups.map((g) => (
-                <motion.li
-                  key={g.id}
-                  id={`gallery-${g.id}`}
-                  initial="hidden"
-                  whileInView="show"
-                  viewport={{ once: true, margin: "-80px" }}
-                  variants={fadeUp}
-                  className="relative"
-                >
-                  <span className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full bg-quantum-cyan shadow-[0_0_12px_rgba(34,211,238,0.6)] sm:-left-[47px]" />
-                  {g.period && (
-                    <p className="text-[11px] font-medium uppercase tracking-wider text-quantum-cyan/80">
-                      {g.period}
-                    </p>
-                  )}
-                  <h4 className="mt-1 font-display text-lg font-semibold text-white sm:text-xl">
-                    {g.title}
-                  </h4>
-                  {g.intro && (
-                    <p className="mt-2 max-w-3xl text-sm text-slate-300">
-                      {g.intro}
-                    </p>
-                  )}
-                  <div className="mt-6 columns-1 gap-4 sm:columns-2 lg:columns-3">
-                    {g.items.map(card)}
-                  </div>
-                </motion.li>
-              ))}
-            </ol>
-          ) : (
-            <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
-              {photos.map(card)}
-            </div>
-          )}
-        </div>
-      )}
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setOpen(null)}
-            className="theme-dark fixed inset-0 z-[60] flex items-center justify-center bg-void-950/90 p-4 backdrop-blur"
-          >
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="glass-strong relative max-h-[90vh] w-full max-w-4xl overflow-auto rounded-2xl"
+      {groups.length > 0 && (
+        <motion.div
+          id="gallery"
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={fadeUp}
+          className="mt-16"
+        >
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <h3 className="flex items-center gap-2 font-display text-xl font-semibold text-white">
+              <Images className="h-5 w-5 text-quantum-cyan" />
+              Gallery
+            </h3>
+            <Link
+              href="/gallery"
+              className="inline-flex items-center gap-2 rounded-full bg-quantum-cyan px-5 py-2.5 text-sm font-semibold text-void-950 shadow-glow transition-transform hover:-translate-y-0.5"
             >
-              <button
-                onClick={() => setOpen(null)}
-                className="absolute right-3 top-3 z-10 rounded-lg bg-void-950/70 p-2 text-slate-300 hover:text-white"
-                aria-label="Close"
-              >
-                <X className="h-5 w-5" />
-              </button>
-              <Image
-                src={open.image ?? ""}
-                alt={open.title}
-                width={1600}
-                height={1200}
-                className="h-auto w-full"
-              />
-              <div className="p-5">
-                <p className="font-semibold text-white">{open.title}</p>
-                {(open.caption || open.date) && (
-                  <p className="mt-1 text-sm text-slate-400">
-                    {[open.caption, open.date].filter(Boolean).join(" · ")}
-                  </p>
-                )}
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              View full gallery
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {groups.map((g, i) => {
+              const pal = paletteFor(i);
+              const cover =
+                g.items.find((it) => it.id === g.cover && it.image) ??
+                g.items.find((it) => it.image);
+              return (
+                <Link
+                  key={g.id}
+                  href={`/gallery#gallery-${g.id}`}
+                  className={`group ${pal.card} flex flex-col overflow-hidden rounded-2xl transition-transform hover:-translate-y-1`}
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-black/30">
+                    {cover?.image ? (
+                      <Image
+                        src={cover.image}
+                        alt={g.title}
+                        fill
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center">
+                        <PlayCircle className={`h-12 w-12 ${pal.accent}`} />
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex flex-1 flex-col p-3">
+                    {g.period && (
+                      <p className={`text-[10px] font-semibold uppercase tracking-wider ${pal.accent}`}>
+                        {g.period}
+                      </p>
+                    )}
+                    <p className="mt-0.5 text-sm font-semibold leading-snug text-white">
+                      {g.title}
+                    </p>
+                    <p className="mt-auto pt-2 text-xs text-slate-200">
+                      {countLabel(g.items)}
+                    </p>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </motion.div>
+      )}
     </section>
   );
 }
