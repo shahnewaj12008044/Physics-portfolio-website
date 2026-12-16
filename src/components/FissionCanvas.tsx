@@ -213,9 +213,9 @@ export default function FissionCanvas({ anchorRef }: Props) {
         const life = p.primary ? 1 : Math.max(p.life, 0);
         if (life < 0.05) continue;
         if (p.kind === "fragment") {
-          wells.push({ x: p.x, y: p.y, a: 0.42 * life, s2: 48 * 48 });
+          wells.push({ x: p.x, y: p.y, a: 0.55 * life, s2: 56 * 56 });
         } else {
-          wells.push({ x: p.x, y: p.y, a: 0.38 * life, s2: 34 * 34 });
+          wells.push({ x: p.x, y: p.y, a: 0.5 * life, s2: 40 * 40 });
         }
       }
     };
