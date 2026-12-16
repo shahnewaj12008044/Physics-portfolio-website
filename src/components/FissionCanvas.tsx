@@ -121,7 +121,7 @@ export default function FissionCanvas({ anchorRef }: Props) {
       }
       for (let i = 0; i < neutronCount; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = 2.4 + Math.random() * 1.6;
+        const speed = 1.6 + Math.random() * 1.0;
         particles.push({
           x: center.x,
           y: center.y,
@@ -161,7 +161,7 @@ export default function FissionCanvas({ anchorRef }: Props) {
       const x = fromLeft ? -20 : width + 20;
       const y = center.y + (Math.random() - 0.5) * Math.min(height * 0.45, 180);
       const travel = Math.max(Math.abs(center.x - x), 1);
-      const speed = 3.6;
+      const speed = 2.3; // slow enough to watch its grid dip travel
       particles.push({
         x,
         y,
@@ -448,8 +448,8 @@ export default function FissionCanvas({ anchorRef }: Props) {
       particles.push({
         x,
         y,
-        vx: (dx / mag) * 4,
-        vy: (dy / mag) * 4,
+        vx: (dx / mag) * 2.6,
+        vy: (dy / mag) * 2.6,
         radius: 4,
         color: "#22d3ee",
         life: 1,
