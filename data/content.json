@@ -567,7 +567,7 @@
           "id": "g-cucsu-campaign-video",
           "title": "Campaign video",
           "order": 0,
-          "embed": "https://drive.google.com/file/d/1T32Jm_3Qfl_SKg2Jdomx8RJ46ffcmXm3/preview",
+          "video": "/gallery/cucsu-campaign-video.mp4",
           "poster": "/gallery/cucsu-video-cover.jpg"
         },
         {

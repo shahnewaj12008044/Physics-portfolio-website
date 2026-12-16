@@ -67,33 +67,7 @@ export default function GalleryTimeline({
   }, []);
 
   const card = (p: GalleryItem, pal: EventPalette) =>
-    p.video ? (
-      <div
-        key={p.id}
-        className={`${pal.card} mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl`}
-      >
-        <video
-          controls
-          preload="metadata"
-          playsInline
-          poster={p.poster}
-          className="block aspect-video w-full bg-black"
-        >
-          <source src={p.video} type="video/mp4" />
-          {p.subtitles && (
-            <track kind="subtitles" srcLang="en" label="English" src={p.subtitles} />
-          )}
-        </video>
-        <div className="p-4">
-          <p className="text-sm font-semibold text-white">{p.title}</p>
-          {(p.caption || p.date) && (
-            <p className="mt-1 text-xs text-slate-200">
-              {[p.caption, p.date].filter(Boolean).join(" · ")}
-            </p>
-          )}
-        </div>
-      </div>
-    ) : p.embed ? (
+    p.video || p.embed ? (
       <div
         key={p.id}
         className={`${pal.card} mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl`}
@@ -215,8 +189,8 @@ export default function GalleryTimeline({
             <div
               onClick={(e) => e.stopPropagation()}
               className={`glass-strong relative max-h-[90vh] overflow-auto rounded-2xl ${
-                open.embed && open.portrait ? "w-auto" : "w-full max-w-4xl"
-              } ${open.embed && !open.portrait ? "lg:max-w-5xl" : ""}`}
+                (open.embed || open.video) && open.portrait ? "w-auto" : "w-full max-w-4xl"
+              } ${(open.embed || open.video) && !open.portrait ? "lg:max-w-5xl" : ""}`}
             >
               <button
                 onClick={() => setOpen(null)}
@@ -225,7 +199,7 @@ export default function GalleryTimeline({
               >
                 <X className="h-5 w-5" />
               </button>
-              {open.embed ? (
+              {open.video || open.embed ? (
                 <div
                   className={
                     open.portrait
@@ -238,13 +212,31 @@ export default function GalleryTimeline({
                       : undefined
                   }
                 >
-                  <iframe
-                    src={largeEmbedUrl(open.embed)}
-                    title={open.title}
-                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                    allowFullScreen
-                    className="absolute inset-0 h-full w-full border-0"
-                  />
+                  {open.video ? (
+                    // The file only starts downloading once the viewer opens.
+                    <video
+                      key={open.video}
+                      controls
+                      autoPlay
+                      playsInline
+                      preload="metadata"
+                      poster={open.poster}
+                      className="absolute inset-0 h-full w-full bg-black"
+                    >
+                      <source src={open.video} type="video/mp4" />
+                      {open.subtitles && (
+                        <track kind="subtitles" srcLang="en" label="English" src={open.subtitles} />
+                      )}
+                    </video>
+                  ) : (
+                    <iframe
+                      src={largeEmbedUrl(open.embed ?? "")}
+                      title={open.title}
+                      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                      allowFullScreen
+                      className="absolute inset-0 h-full w-full border-0"
+                    />
+                  )}
                 </div>
               ) : (
                 <Image
