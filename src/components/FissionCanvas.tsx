@@ -81,6 +81,7 @@ export default function FissionCanvas({ anchorRef }: Props) {
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       measureCenter();
+      lineFade = null;
     };
     resize();
     window.addEventListener("resize", resize);
@@ -175,6 +176,115 @@ export default function FissionCanvas({ anchorRef }: Props) {
       });
     };
 
+    /**
+     * Spacetime grid. The hero's background grid is drawn here instead of in
+     * CSS so its lines can sag into "gravity wells" around the nucleus and
+     * every heavy particle, like the rubber-sheet picture of curved spacetime.
+     * Kept light: one stroked path per frame, a few thousand points, and only
+     * nearby wells are evaluated for each point.
+     */
+    type Well = { x: number; y: number; a: number; s2: number };
+    const wells: Well[] = [];
+    const MAX_WELLS = 14;
+    let lineFade: CanvasGradient | null = null;
+
+    // Fade the lines out over the copy so text stays clean: across the
+    // section on laptop (copy on the left), top to bottom when stacked.
+    const buildLineFade = () => {
+      const wide = width >= 1024;
+      const g = wide
+        ? ctx.createLinearGradient(0, 0, width, 0)
+        : ctx.createLinearGradient(0, 0, 0, height);
+      g.addColorStop(0, "rgba(34,211,238,0.015)");
+      g.addColorStop(wide ? 0.42 : 0.4, "rgba(34,211,238,0.03)");
+      g.addColorStop(wide ? 0.6 : 0.62, "rgba(34,211,238,0.11)");
+      g.addColorStop(1, "rgba(34,211,238,0.13)");
+      lineFade = g;
+    };
+
+    const collectWells = () => {
+      wells.length = 0;
+      // The nucleus is the deep well; a fission briefly deepens and widens it.
+      const s = 92 + nucleusPulse * 40;
+      wells.push({ x: center.x, y: center.y, a: 0.5 + nucleusPulse * 0.25, s2: s * s });
+      for (let i = 0; i < particles.length && wells.length < MAX_WELLS; i++) {
+        const p = particles[i];
+        if (p.kind === "energy") continue; // too light to bend anything
+        const life = p.primary ? 1 : Math.max(p.life, 0);
+        if (life < 0.05) continue;
+        if (p.kind === "fragment") {
+          wells.push({ x: p.x, y: p.y, a: 0.42 * life, s2: 48 * 48 });
+        } else {
+          wells.push({ x: p.x, y: p.y, a: 0.38 * life, s2: 34 * 34 });
+        }
+      }
+    };
+
+    let gx = 0;
+    let gy = 0;
+    const warp = (px: number, py: number) => {
+      let ox = 0;
+      let oy = 0;
+      for (let i = 0; i < wells.length; i++) {
+        const w = wells[i];
+        const dx = w.x - px;
+        const dy = w.y - py;
+        const r2 = dx * dx + dy * dy;
+        if (r2 > w.s2 * 7) continue; // beyond ~2.6 sigma the pull is ~0
+        const f = w.a * Math.exp(-r2 / w.s2);
+        ox += dx * f;
+        oy += dy * f;
+      }
+      gx = px + ox;
+      gy = py + oy;
+    };
+
+    const drawGrid = () => {
+      if (!lineFade) buildLineFade();
+      collectWells();
+      const wide = width >= 1024;
+      const spacing = wide ? 64 : 54; // sparser than the old 44px CSS grid
+      const step = wide ? 14 : 18;
+      // Line up the grid so one line of each set runs through the nucleus.
+      const x0 = (((center.x % spacing) + spacing) % spacing) - spacing;
+      const y0 = (((center.y % spacing) + spacing) % spacing) - spacing;
+
+      ctx.beginPath();
+      for (let x = x0; x <= width + spacing; x += spacing) {
+        warp(x, -step);
+        ctx.moveTo(gx, gy);
+        for (let y = 0; y <= height + step; y += step) {
+          warp(x, y);
+          ctx.lineTo(gx, gy);
+        }
+      }
+      for (let y = y0; y <= height + spacing; y += spacing) {
+        warp(-step, y);
+        ctx.moveTo(gx, gy);
+        for (let x = 0; x <= width + step; x += step) {
+          warp(x, y);
+          ctx.lineTo(gx, gy);
+        }
+      }
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = lineFade as CanvasGradient;
+      ctx.stroke();
+
+      // A soft brighter patch where the sheet bends most, around the nucleus.
+      const halo = ctx.createRadialGradient(
+        center.x,
+        center.y,
+        0,
+        center.x,
+        center.y,
+        230
+      );
+      halo.addColorStop(0, "rgba(34,211,238,0.16)");
+      halo.addColorStop(1, "rgba(34,211,238,0)");
+      ctx.strokeStyle = halo;
+      ctx.stroke();
+    };
+
     let frame = 0;
     let raf = 0;
 
@@ -184,6 +294,7 @@ export default function FissionCanvas({ anchorRef }: Props) {
       if (frame % 20 === 0) measureCenter();
 
       ctx.clearRect(0, 0, width, height);
+      drawGrid();
 
       // Nucleus glow
       const pulseR = 26 + nucleusPulse * 18;
@@ -289,16 +400,37 @@ export default function FissionCanvas({ anchorRef }: Props) {
       // Periodically launch a neutron at the nucleus
       if (frame % 150 === 0) spawnIncomingNeutron();
 
-      raf = requestAnimationFrame(draw);
+      if (running) raf = requestAnimationFrame(draw);
     };
 
+    // Only animate while the hero is on screen; scrolling past it stops the
+    // loop entirely, and the browser already pauses it in a hidden tab.
+    let running = false;
+    const start = () => {
+      if (running || reduced) return;
+      running = true;
+      raf = requestAnimationFrame(draw);
+    };
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(raf);
+    };
+
+    let visibility: IntersectionObserver | null = null;
+    let firstNeutron = 0;
     if (reduced) {
       // Draw a single static frame
       draw();
-      cancelAnimationFrame(raf);
     } else {
-      setTimeout(spawnIncomingNeutron, 600);
-      raf = requestAnimationFrame(draw);
+      firstNeutron = window.setTimeout(spawnIncomingNeutron, 600);
+      if (typeof IntersectionObserver !== "undefined") {
+        visibility = new IntersectionObserver(([entry]) =>
+          entry.isIntersecting ? start() : stop()
+        );
+        visibility.observe(canvas);
+      } else {
+        start();
+      }
     }
 
     // Click to fire a neutron manually
@@ -324,7 +456,9 @@ export default function FissionCanvas({ anchorRef }: Props) {
     canvas.addEventListener("click", onClick);
 
     return () => {
-      cancelAnimationFrame(raf);
+      stop();
+      window.clearTimeout(firstNeutron);
+      visibility?.disconnect();
       window.removeEventListener("resize", resize);
       canvas.removeEventListener("click", onClick);
       observer?.disconnect();

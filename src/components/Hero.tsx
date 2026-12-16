@@ -41,8 +41,7 @@ export default function Hero({ profile }: { profile: Profile }) {
       id="home"
       className="relative flex min-h-screen items-center overflow-hidden pb-16 pt-24 md:pt-28 lg:pb-14"
     >
-      {/* Background grid + fission canvas */}
-      <div className="absolute inset-0 bg-grid-quantum bg-[size:44px_44px] opacity-40" />
+      {/* Glow + fission canvas (the canvas also draws the curving grid) */}
       <div className="quantum-radial absolute inset-0" />
       <FissionCanvas anchorRef={atomAnchor} />
 
