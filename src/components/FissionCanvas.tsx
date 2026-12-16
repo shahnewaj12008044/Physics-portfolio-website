@@ -81,7 +81,6 @@ export default function FissionCanvas({ anchorRef }: Props) {
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       measureCenter();
-      lineFade = null;
     };
     resize();
     window.addEventListener("resize", resize);
@@ -187,6 +186,7 @@ export default function FissionCanvas({ anchorRef }: Props) {
     const wells: Well[] = [];
     const MAX_WELLS = 14;
     let lineFade: CanvasGradient | null = null;
+    let fadeSize = "";
 
     // Fade the lines out over the copy so text stays clean: across the
     // section on laptop (copy on the left), top to bottom when stacked.
@@ -240,7 +240,11 @@ export default function FissionCanvas({ anchorRef }: Props) {
     };
 
     const drawGrid = () => {
-      if (!lineFade) buildLineFade();
+      const size = `${width}x${height}`;
+      if (!lineFade || fadeSize !== size) {
+        buildLineFade();
+        fadeSize = size;
+      }
       collectWells();
       const wide = width >= 1024;
       const spacing = wide ? 64 : 54; // sparser than the old 44px CSS grid
