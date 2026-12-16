@@ -12,6 +12,21 @@ const fadeUp = {
   show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
 };
 
+/**
+ * A Facebook video plugin URL carries a fixed width (sized for the small
+ * card). In the large viewer, ask Facebook for a bigger player instead.
+ */
+function largeEmbedUrl(src: string): string {
+  if (!src.includes("facebook.com/plugins/video.php")) return src;
+  try {
+    const u = new URL(src);
+    u.searchParams.set("width", "500");
+    return u.toString();
+  } catch {
+    return src;
+  }
+}
+
 export default function GalleryTimeline({
   sections = [],
 }: {
@@ -28,7 +43,14 @@ export default function GalleryTimeline({
     [sections]
   );
   const [open, setOpen] = useState<GalleryItem | null>(null);
-  const [playing, setPlaying] = useState<Set<string>>(() => new Set());
+
+  // Close the viewer with Escape, as people expect from a lightbox.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   // Photos above an event change height as they load, which pushes a
   // "#gallery-..." jump off its heading. Re-align once they have loaded.
@@ -83,40 +105,30 @@ export default function GalleryTimeline({
               : "relative aspect-video w-full bg-black"
           }
         >
-          {playing.has(p.id) ? (
-            <iframe
-              src={p.embed}
-              title={p.title}
-              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              allowFullScreen
-              className="absolute inset-0 h-full w-full border-0"
-            />
-          ) : (
-            <button
-              type="button"
-              onClick={() => setPlaying((s) => new Set(s).add(p.id))}
-              aria-label={`Play video: ${p.title}`}
-              className={`group absolute inset-0 flex h-full w-full justify-center ${
-                p.poster && p.portrait ? "items-end pb-10" : "items-center"
-              }`}
-            >
-              {p.poster ? (
-                <Image
-                  src={p.poster}
-                  alt=""
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              ) : (
-                <span className="absolute inset-0 bg-gradient-to-br from-slate-700 to-slate-900" />
-              )}
-              <span className="absolute inset-0 bg-black/15 transition-colors group-hover:bg-black/5" />
-              <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white/90 shadow-lg transition-transform group-hover:scale-110">
-                <Play className="ml-1 h-7 w-7 fill-slate-900 text-slate-900" />
-              </span>
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => setOpen(p)}
+            aria-label={`Play video: ${p.title}`}
+            className={`group absolute inset-0 flex h-full w-full justify-center ${
+              p.poster && p.portrait ? "items-end pb-10" : "items-center"
+            }`}
+          >
+            {p.poster ? (
+              <Image
+                src={p.poster}
+                alt=""
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            ) : (
+              <span className="absolute inset-0 bg-gradient-to-br from-slate-700 to-slate-900" />
+            )}
+            <span className="absolute inset-0 bg-black/15 transition-colors group-hover:bg-black/5" />
+            <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white/90 shadow-lg transition-transform group-hover:scale-110">
+              <Play className="ml-1 h-7 w-7 fill-slate-900 text-slate-900" />
+            </span>
+          </button>
         </div>
         <div className="p-4">
           <p className="text-sm font-semibold text-white">{p.title}</p>
@@ -202,7 +214,9 @@ export default function GalleryTimeline({
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="glass-strong relative max-h-[90vh] w-full max-w-4xl overflow-auto rounded-2xl"
+              className={`glass-strong relative max-h-[90vh] overflow-auto rounded-2xl ${
+                open.embed && open.portrait ? "w-auto" : "w-full max-w-4xl"
+              } ${open.embed && !open.portrait ? "lg:max-w-5xl" : ""}`}
             >
               <button
                 onClick={() => setOpen(null)}
@@ -211,15 +225,38 @@ export default function GalleryTimeline({
               >
                 <X className="h-5 w-5" />
               </button>
-              <Image
-                src={open.image ?? ""}
-                alt={open.title}
-                width={1600}
-                height={1200}
-                className="h-auto w-full"
-              />
+              {open.embed ? (
+                <div
+                  className={
+                    open.portrait
+                      ? "relative mx-auto aspect-[9/16] bg-black"
+                      : "relative aspect-video w-full bg-black"
+                  }
+                  style={
+                    open.portrait
+                      ? { width: "min(calc(75vh * 9 / 16), calc(100vw - 2rem))" }
+                      : undefined
+                  }
+                >
+                  <iframe
+                    src={largeEmbedUrl(open.embed)}
+                    title={open.title}
+                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                    allowFullScreen
+                    className="absolute inset-0 h-full w-full border-0"
+                  />
+                </div>
+              ) : (
+                <Image
+                  src={open.image ?? ""}
+                  alt={open.title}
+                  width={1600}
+                  height={1200}
+                  className="h-auto w-full"
+                />
+              )}
               <div className="p-5">
-                <p className="font-semibold text-white">{open.title}</p>
+                <p className="pr-8 font-semibold text-white">{open.title}</p>
                 {(open.caption || open.date) && (
                   <p className="mt-1 text-sm text-slate-300">
                     {[open.caption, open.date].filter(Boolean).join(" · ")}
