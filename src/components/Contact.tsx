@@ -12,12 +12,14 @@ import {
   Send,
 } from "lucide-react";
 import type { Profile, SocialLink } from "@/lib/types";
+import ResearchGateIcon from "./ResearchGateIcon";
 
 const ICONS = {
   email: Mail,
   github: Github,
   linkedin: Linkedin,
   scholar: GraduationCap,
+  researchgate: ResearchGateIcon,
 } as const;
 
 function SocialRow({ social }: { social: SocialLink }) {

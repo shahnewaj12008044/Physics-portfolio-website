@@ -23,6 +23,12 @@
         "value": "linkedin.com/in/shahnewajalhasan",
         "href": "https://www.linkedin.com/in/shahnewajalhasan/",
         "icon": "linkedin"
+      },
+      {
+        "label": "ResearchGate",
+        "value": "researchgate.net/profile/Md-Shahnewaj-Al-Hasan",
+        "href": "https://www.researchgate.net/profile/Md-Shahnewaj-Al-Hasan",
+        "icon": "researchgate"
       }
     ],
     "cvUrl": "",
